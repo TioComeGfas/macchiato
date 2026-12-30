@@ -31,23 +31,33 @@ jobs:
 
           ### Install
 
-          Unzip the file and move Macchiato to Applications. This build is not notarized by Apple, so macOS may put it in quarantine and refuse to open it. If that happens, run this in Terminal and open it again:
+          Unzip the file and move Macchiato to Applications. It is signed and notarized by Apple. If macOS still keeps it in quarantine and refuses to open it, run this in Terminal and open it again:
 
           ```sh
           xattr -dr com.apple.quarantine /Applications/Macchiato.app
           ```
-
-          You can also allow it in System Settings › Privacy & Security.
           EOF
+      - name: Import the certificate
+        env:
+          CERTIFICATE: ${{ secrets.DEVELOPER_ID_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: .github/scripts/import-certificate.sh
       - name: Build
         run: >
           xcodebuild archive -project Macchiato.xcodeproj -scheme Macchiato
           -destination 'generic/platform=macOS' -derivedDataPath build
           -archivePath build/Macchiato.xcarchive -quiet
-      - name: Package
+          CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY='Developer ID Application'
+          DEVELOPMENT_TEAM="$TEAM_ID" OTHER_CODE_SIGN_FLAGS=--timestamp
+      - name: Notarize and package
+        env:
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
         run: |
           app=build/Macchiato.xcarchive/Products/Applications/Macchiato.app
           .github/scripts/verify-app.sh "$app"
+          .github/scripts/notarize.sh "$app"
           ditto -c -k --keepParent "$app" "Macchiato-$VERSION.zip"
       - name: Publish
         env:
