@@ -31,7 +31,7 @@ macOS asks for the Automation permission the first time. The app also posts the 
 
 ## Development
 
-Requires macOS 27.2 and Xcode 27.3. There are no external dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) to build, test, translate and propose changes.
+Runs on macOS 14 or later. Building it requires Xcode 27.3. There are no external dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) to build, test, translate and propose changes.
 
 ## License and credits
 

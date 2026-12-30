@@ -29,7 +29,7 @@ macOS pide el permiso de Automatización la primera vez. La app también publica
 
 ## Desarrollo
 
-Requiere macOS 27.2 y Xcode 27.3. No tiene dependencias externas. Cómo compilar, probar, traducir y proponer cambios está en [CONTRIBUTING.md](CONTRIBUTING.md).
+Funciona en macOS 14 o posterior. Para compilarla se necesita Xcode 27.3. No tiene dependencias externas. Cómo compilar, probar, traducir y proponer cambios está en [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia y créditos
 
