@@ -20,12 +20,17 @@ final class MemoryReclaimer {
 
     func windowVisibilityChanged(_ isVisible: Bool) {
         pending?.cancel()
-        pending = isVisible ? nil : scheduler.schedule(after: Self.delay, repeats: false) { [weak self] in
-            self?.reclaim()
-        }
+        pending = nil
+        if !isVisible { retry() }
+    }
+
+    /// Also after a relaunch that was cancelled.
+    func retry() {
+        pending?.cancel()
+        pending = scheduler.schedule(after: Self.delay, repeats: false) { [weak self] in self?.reclaim() }
     }
 
     private func reclaim() {
-        if isBusy() { windowVisibilityChanged(false) } else { relaunch() }
+        if isBusy() { retry() } else { relaunch() }
     }
 }

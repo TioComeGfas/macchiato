@@ -3,12 +3,17 @@ import AppKit
 final class WorkspaceUserSession: NSObject, UserSession {
     private static let screenSaverBundleIDs = ["com.apple.ScreenSaver.Engine", "com.apple.loginwindow"]
 
-    private(set) var isInForeground = true
+    /// macOS only notifies the changes, and the app may start while another user is using the screen.
+    private(set) var isInForeground = isOnConsole(CGSessionCopyCurrentDictionary() as? [String: Any])
     var onChange: (() -> Void)?
 
     var isScreenSaverRunning: Bool {
         guard let bundleID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier else { return false }
         return Self.screenSaverBundleIDs.contains(bundleID)
+    }
+
+    static func isOnConsole(_ session: [String: Any]?) -> Bool {
+        session?[kCGSessionOnConsoleKey] as? Bool ?? true
     }
 
     override init() {

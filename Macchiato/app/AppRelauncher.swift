@@ -5,24 +5,20 @@ import OSLog
 struct AppRelauncher {
     private let logger = Logger(subsystem: "cl.tiocomegfas.app.macchiato", category: "relaunch")
 
-    /// This process quits only once the new one has taken over, so the Mac stays awake all the time.
-    /// If the new one fails, this one goes on.
-    func relaunch(handingOver state: ActivationState) async {
-        let handover = ActivationHandover()
-        handover.save(state)
-        let configuration = NSWorkspace.OpenConfiguration()
-        configuration.createsNewApplicationInstance = true
-        configuration.activates = false
-        configuration.addsToRecentItems = false
+    /// This process quits only once the new one keeps the Mac awake, and only if `canLeave` is still true.
+    /// Otherwise the new one quits. Returns only in that case.
+    func relaunch(handingOver state: ActivationState, canLeave: () -> Bool) async {
         do {
-            let successor = try await NSWorkspace.shared.openApplication(
-                at: Bundle.main.bundleURL, configuration: configuration)
-            guard successor.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
-            while handover.isPending {
-                if successor.isTerminated { return }
-                try await Task.sleep(for: .milliseconds(50))
+            let isReplaced = try await ActivationHandover().offer(state, canLeave: canLeave) {
+                let configuration = NSWorkspace.OpenConfiguration()
+                configuration.createsNewApplicationInstance = true
+                configuration.activates = false
+                configuration.addsToRecentItems = false
+                let successor = try await NSWorkspace.shared.openApplication(
+                    at: Bundle.main.bundleURL, configuration: configuration)
+                return { !successor.isTerminated }
             }
-            NSApp.terminate(nil)
+            if isReplaced { NSApp.terminate(nil) }
         } catch {
             logger.error("Could not relaunch: \(error)")
         }

@@ -58,9 +58,10 @@ final class ActivationStore {
     }
 
     /// Goes on with the activation of a previous process, which already announced it.
-    func restore(_ state: ActivationState) {
-        guard case .active(let until) = state else { return }
-        _ = begin(until: until)
+    /// False when macOS refuses to stay awake.
+    func restore(_ state: ActivationState) -> Bool {
+        guard case .active(let until) = state else { return true }
+        return begin(until: until)
     }
 
     /// False when macOS refuses to stay awake.

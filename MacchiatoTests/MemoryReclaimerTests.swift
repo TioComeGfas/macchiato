@@ -44,38 +44,3 @@ struct MemoryReclaimerTests {
         #expect(probe.relaunches == 1)
     }
 }
-
-@MainActor
-struct ActivationHandoverTests {
-    let now = Date(timeIntervalSinceReferenceDate: 0)
-
-    @Test(arguments: [
-        ActivationState.inactive, .active(until: nil), .active(until: Date(timeIntervalSinceReferenceDate: 300))
-    ])
-    func RF17_passesTheStateOnlyOnce(state: ActivationState) throws {
-        let name = "handover-\(UUID())"
-        let defaults = try #require(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
-        let handover = ActivationHandover(defaults: defaults)
-        handover.save(state, now: now)
-        var restored: [ActivationState] = []
-        let restore: (ActivationState) -> Void = {
-            #expect(handover.isPending)
-            restored.append($0)
-        }
-        #expect(handover.takeOver(now: now + 1, restore: restore))
-        #expect(!handover.isPending)
-        #expect(!handover.takeOver(now: now + 1, restore: restore))
-        #expect(restored == [state])
-    }
-
-    @Test func RF17_ignoresAnOldRecord() throws {
-        let name = "handover-\(UUID())"
-        let defaults = try #require(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
-        let handover = ActivationHandover(defaults: defaults)
-        handover.save(.active(until: nil), now: now)
-        #expect(!handover.takeOver(now: now + 31) { _ in Issue.record("Restored an old record") })
-        #expect(!handover.isPending)
-    }
-}

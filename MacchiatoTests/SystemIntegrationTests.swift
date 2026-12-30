@@ -55,6 +55,12 @@ struct SystemIntegrationTests {
         #expect(changes == 2)
     }
 
+    @Test func RF10_knowsTheSessionFromTheStart() {
+        #expect(WorkspaceUserSession.isOnConsole([kCGSessionOnConsoleKey: true]))
+        #expect(!WorkspaceUserSession.isOnConsole([kCGSessionOnConsoleKey: false]))
+        #expect(WorkspaceUserSession().isInForeground)
+    }
+
     @Test func RF11_appleScriptControlsTheApp() async throws {
         #expect(try !run("get active").booleanValue)
         _ = try run("turn on")

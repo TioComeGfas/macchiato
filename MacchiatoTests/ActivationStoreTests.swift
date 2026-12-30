@@ -39,7 +39,7 @@ struct ActivationStoreTests {
     }
 
     @Test func RF17_restoresAnActivationWithoutAnnouncingItAgain() {
-        store.restore(.active(until: scheduler.now + 300))
+        #expect(store.restore(.active(until: scheduler.now + 300)))
         #expect(power.isHeld)
         #expect(notifier.events.isEmpty)
         scheduler.advance(300)
@@ -49,11 +49,17 @@ struct ActivationStoreTests {
     }
 
     @Test func RF17_restoresActivationsWithoutExpirationAndIgnoresInactivity() {
-        store.restore(.inactive)
+        #expect(store.restore(.inactive))
         #expect(!power.isHeld)
-        store.restore(.active(until: nil))
+        #expect(store.restore(.active(until: nil)))
         #expect(store.state == .active(until: nil))
         #expect(scheduler.pending == 1)
+    }
+
+    @Test func RF17_tellsWhenAnActivationCannotBeRestored() {
+        power.failsToHold = true
+        #expect(!store.restore(.active(until: nil)))
+        #expect(store.state == .inactive)
     }
 
     @Test func RF02_renewsUserActivityEveryTenSeconds() {
