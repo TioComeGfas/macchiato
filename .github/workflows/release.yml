@@ -41,13 +41,13 @@ jobs:
           EOF
       - name: Build
         run: >
-          xcodebuild build -project Macchiato.xcodeproj -scheme Macchiato
+          xcodebuild archive -project Macchiato.xcodeproj -scheme Macchiato
           -destination 'generic/platform=macOS' -derivedDataPath build
-          -configuration Release -quiet
+          -archivePath build/Macchiato.xcarchive -quiet
       - name: Package
         run: |
-          app=build/Build/Products/Release/Macchiato.app
-          codesign --verify --deep --strict "$app"
+          app=build/Macchiato.xcarchive/Products/Applications/Macchiato.app
+          .github/scripts/verify-app.sh "$app"
           ditto -c -k --keepParent "$app" "Macchiato-$VERSION.zip"
       - name: Publish
         env:
