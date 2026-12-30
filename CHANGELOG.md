@@ -8,6 +8,7 @@
 - Ventana principal para usar y configurar la app; el icono del Dock aparece mientras está abierta.
 - La taza muestra la carga según el tiempo restante; la más fuerte indica una activación indefinida.
 - Interfaz en inglés y español, según el idioma del Mac.
+- Licencia MIT, guía de contribución y README en inglés.
 - Iconos nuevos para la app, la barra de menús y la ventana.
 - Inicio con la sesión mediante `SMAppService`.
 

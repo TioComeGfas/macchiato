@@ -1,42 +1,38 @@
 # Macchiato
 
-Utilidad de barra de menús que impide que el Mac se suspenda, atenúe la pantalla o inicie el salvapantallas. Es la migración a Swift de [Caffeine](https://github.com/TioComeGfas/caffeine).
+**English** · [Español](README.es.md)
 
-## Uso
+A menu bar utility that keeps your Mac from going to sleep, dimming the screen or starting the screen saver. It is a Swift migration of [Caffeine](https://github.com/TioComeGfas/caffeine).
 
-La ventana principal muestra el estado y el tiempo restante, permite encender, apagar o elegir una duración, y contiene la configuración: duración por defecto, inicio con la sesión, activación al abrir y si la ventana se muestra al abrir. Al cerrarla, la app sigue en la barra de menús:
+## Usage
 
-- **Clic** en la taza: activa o desactiva. Taza vacía = el Mac puede suspenderse. Con café, no se suspende; la carga baja con el tiempo restante y el rayo indica que es indefinido.
-- **Clic derecho, ⌘-clic o ⌃-clic:** acciones rápidas: «Activate for», abrir la ventana y salir.
-- **Doble clic rápido**, o volver a abrir la app: ventana principal.
+The main window shows the state and the time left, lets you turn Macchiato on or off or choose a duration, and holds the settings: default duration, start at login, activate at launch and whether the window opens at launch. When you close it, the app stays in the menu bar:
 
-No necesita el permiso de Accesibilidad. No impide la suspensión al cerrar la tapa ni al elegir Suspender.
+- **Click** the cup to turn it on or off. An empty cup means that your Mac can sleep. With coffee, it stays awake: the level drops as time runs out, and a bolt means that it never expires.
+- **Right-click, ⌘-click or ⌃-click** for the quick actions: "Activate for", open the window and quit.
+- **Double-click quickly**, or open the app again, to show the main window.
 
-## Automatización
+It does not need the Accessibility permission. It does not prevent sleep when you close the lid or choose Sleep.
+
+The app is available in English and Spanish and follows the language of your Mac.
+
+## Automation
 
 ```applescript
 tell application "Macchiato"
-    turn on            -- indefinidamente
-    turn on for 3600   -- segundos
+    turn on            -- indefinitely
+    turn on for 3600   -- seconds
     get active
     turn off
 end tell
 ```
 
-macOS pide el permiso de Automatización la primera vez. La app también publica las notificaciones distribuidas `cl.tiocomegfas.app.macchiato.activation` (con los segundos en `object`, `-1` si es indefinida) y `cl.tiocomegfas.app.macchiato.deactivation`.
+macOS asks for the Automation permission the first time. The app also posts the distributed notifications `cl.tiocomegfas.app.macchiato.activation` (seconds in `object`, `-1` if it never expires) and `cl.tiocomegfas.app.macchiato.deactivation`.
 
-## Desarrollo
+## Development
 
-Requiere macOS 27.2 y Xcode 27.3. No tiene dependencias externas.
+Requires macOS 27.2 and Xcode 27.3. There are no external dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) to build, test, translate and propose changes.
 
-```sh
-xcodebuild test -project Macchiato.xcodeproj -scheme Macchiato -destination 'platform=macOS' -only-testing:MacchiatoTests
-```
+## License and credits
 
-El icono se edita en `design/AppIcon.svg` y se regenera con `swift design/render-app-icon.swift`.
-
-`MacchiatoUITests` necesita que autorices la automatización de UI cuando macOS lo pida.
-
-## Créditos
-
-Basado en Caffeine, de Tomas Franzén (Lighthead Software) y Michael Jones (IntelliScape Computer Solutions), con licencia MIT. Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Based on Caffeine by Tomas Franzén (Lighthead Software) and Michael Jones (IntelliScape Computer Solutions), also under the MIT license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is an independent project, not affiliated with them.
