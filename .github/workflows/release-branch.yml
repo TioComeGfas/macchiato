@@ -1,0 +1,35 @@
+name: Release branch
+
+# Also when the pull request is edited, because its base may have changed to main.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  release-branch:
+    name: Comes from release/<version>
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the branch, the changelog and the version
+        env:
+          BRANCH: ${{ github.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(.github/scripts/version.sh)
+          if [ "$BRANCH" != "release/$version" ]; then
+            echo "::error::Pull requests to main must come from release/$version, not from $BRANCH"
+            exit 1
+          fi
+          .github/scripts/changelog.sh "$version"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" > /dev/null 2>&1; then
+            echo "::error::Version $version is already released: increase the version or the build"
+            exit 1
+          fi

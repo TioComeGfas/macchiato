@@ -1,0 +1,21 @@
+import AppKit
+
+extension NSApplication {
+    @objc func showAboutPanel(_ sender: Any?) {
+        let description = String(
+            localized: "Prevents your Mac from going to sleep, dimming the screen or starting the screen saver.")
+        let license = Bundle.main.url(forResource: "License", withExtension: "txt")
+            .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+        let credits = NSAttributedString(
+            string: description + "\n\n" + license,
+            attributes: [
+                .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                .foregroundColor: NSColor.labelColor
+            ]
+        )
+        // An empty build hides the parentheses that the panel adds after the version.
+        orderFrontStandardAboutPanel(options: [
+            .credits: credits, .applicationVersion: AppVersion.text(), .version: ""
+        ])
+    }
+}
