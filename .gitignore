@@ -3,3 +3,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcresult
+
+# Local signing settings
+Config/Local.xcconfig

@@ -4,15 +4,19 @@ Issues and pull requests are welcome, in English or Spanish.
 
 ## Build and test
 
-You do not need an Apple Developer account. From the command line, sign locally:
+You do not need an Apple Developer account: the project signs locally by default.
 
 ```sh
 xcodebuild test -project Macchiato.xcodeproj -scheme Macchiato \
-  -destination 'platform=macOS' -only-testing:MacchiatoTests \
-  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+  -destination 'platform=macOS' -only-testing:MacchiatoTests
 ```
 
-In Xcode, choose your own team in Signing & Capabilities, and leave that change out of your pull request.
+To sign with your own team, create `Config/Local.xcconfig`, which git ignores, instead of choosing it in Signing & Capabilities:
+
+```
+DEVELOPMENT_TEAM = <your team ID>
+CODE_SIGN_IDENTITY = Apple Development
+```
 
 `MacchiatoUITests` drives the real menu bar, so macOS asks you to authorize UI automation. While that request is pending, the unit tests also wait.
 
