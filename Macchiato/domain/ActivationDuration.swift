@@ -1,15 +1,16 @@
 import Foundation
 
-/// Durations offered to the user. The raw value is the number of minutes, as persisted.
+/// Durations offered to the user, from the longest to the shortest.
+/// The raw value is the number of minutes, as persisted.
 enum ActivationDuration: Int, CaseIterable, Identifiable {
     case indefinitely = 0
-    case fiveMinutes = 5
-    case tenMinutes = 10
-    case fifteenMinutes = 15
-    case thirtyMinutes = 30
-    case oneHour = 60
-    case twoHours = 120
     case fiveHours = 300
+    case twoHours = 120
+    case oneHour = 60
+    case thirtyMinutes = 30
+    case fifteenMinutes = 15
+    case tenMinutes = 10
+    case fiveMinutes = 5
 
     var id: Int { rawValue }
 

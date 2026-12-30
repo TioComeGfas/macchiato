@@ -10,6 +10,7 @@
 - Interfaz en inglés y español, según el idioma del Mac.
 - Licencia MIT, guía de contribución y README en inglés.
 - Ventana con el estilo de Ajustes del Sistema, hecha con componentes nativos que siguen el aspecto de cada versión de macOS.
+- Duraciones ordenadas de la más larga a la más corta.
 - Compatible con macOS 14 o posterior.
 - Iconos nuevos para la app, la barra de menús y la ventana.
 - Inicio con la sesión mediante `SMAppService`.

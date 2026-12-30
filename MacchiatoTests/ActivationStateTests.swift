@@ -44,11 +44,11 @@ struct ActivationStateTests {
 
     @Test func RF14_eachDurationShowsItsStrength() {
         #expect(ActivationDuration.allCases.map(\.strength) == [
-            .extraStrong, .light, .light, .light, .medium, .medium, .strong, .strong
+            .extraStrong, .strong, .strong, .medium, .medium, .light, .light, .light
         ])
     }
 
-    @Test func RF05_offersTheOriginalDurations() {
-        #expect(ActivationDuration.allCases.map(\.seconds) == [0, 300, 600, 900, 1800, 3600, 7200, 18000])
+    @Test func RF05_offersTheDurationsFromLongestToShortest() {
+        #expect(ActivationDuration.allCases.map(\.seconds) == [0, 18000, 7200, 3600, 1800, 900, 600, 300])
     }
 }
