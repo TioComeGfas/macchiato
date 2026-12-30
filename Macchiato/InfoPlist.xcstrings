@@ -1,0 +1,413 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSHumanReadableCopyright" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebaseer op Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مبني على Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine əsasında hazırlanıb – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На аснове Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Базирано на Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine-এর উপর ভিত্তি করে তৈরি – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zasnovano na aplikaciji Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basat en Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Založeno na aplikaci Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseret på Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basiert auf Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Βασίζεται στο Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basado en Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Põhineb rakendusel Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine aplikazioan oinarrituta – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بر پایه Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perustuu Caffeineen – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batay sa Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basé sur Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseado en Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine પર આધારિત – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מבוסס על Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine पर आधारित – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temelji se na aplikaciji Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Caffeine alapján készült – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Հիմնված է Caffeine-ի վրա – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berdasarkan Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byggt á Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basato su Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeineをベースにしています – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეფუძნება Caffeine-ს – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine негізінде жасалған – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine ಆಧಾರಿತ – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine 기반 – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sukurta pagal „Caffeine“ – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balstīts uz Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Базирано на Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine അടിസ്ഥാനമാക്കിയത് – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine वर आधारित – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berdasarkan Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basert på Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine मा आधारित – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebaseerd op Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine ଉପରେ ଆଧାରିତ – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine 'ਤੇ ਆਧਾਰਿਤ – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na podstawie Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseado no Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseado no Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazat pe Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На основе Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Založené na aplikácii Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temelji na aplikaciji Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazuar në Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заснован на апликацији Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zasnovan na aplikaciji Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baserat på Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imetokana na Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine-ஐ அடிப்படையாகக் கொண்டது – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine ఆధారంగా రూపొందించబడింది – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พัฒนาจาก Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine temel alınmıştır – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На основі Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine پر مبنی – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dựa trên Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基于 Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以 Caffeine 為基礎 – © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,7 @@
+// Signs locally, so that anybody can build without an Apple Developer account.
+CODE_SIGN_IDENTITY = -
+
+// To sign with your own team, create Config/Local.xcconfig (ignored by git) with:
+// DEVELOPMENT_TEAM = <your team ID>
+// CODE_SIGN_IDENTITY = Apple Development
+#include? "Local.xcconfig"
