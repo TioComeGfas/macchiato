@@ -38,6 +38,7 @@ Texts live in `Macchiato/Localizable.xcstrings` and `Macchiato/InfoPlist.xcstrin
 - Documentation is written only in English.
 - Update `README.md` and `CHANGELOG.md` when users will notice the change.
 - The version is always shown as `x.y.z.build`: `MARKETING_VERSION` holds `x.y.z` and `CURRENT_PROJECT_VERSION` the build.
+- The website is in `site/`. GitHub Actions publishes it from `main`.
 - The app icon is `design/AppIcon.svg`. Regenerate the PNG files with `swift design/render-app-icon.swift`.
 
 Explain the behavior you expect in the pull request. GitHub Actions lints, tests and builds every pull request.

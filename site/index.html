@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Macchiato: keep your Mac awake</title>
+  <meta name="description" content="A free and open source menu bar app that keeps your Mac from going to sleep, dimming the screen or starting the screen saver.">
+  <meta property="og:title" content="Macchiato: keep your Mac awake">
+  <meta property="og:description" content="A free and open source menu bar app that keeps your Mac from going to sleep, dimming the screen or starting the screen saver.">
+  <meta property="og:image" content="https://tiocomegfas.github.io/macchiato/images/icon.png">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="images/icon.svg" width="34" height="34" alt="">Macchiato</a>
+    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/TioComeGfas/macchiato">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Keep your Mac awake with one click</h1>
+        <p>Macchiato lives in the menu bar. Click the cup, and your Mac will not go to sleep, dim the screen or start the screen saver.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/TioComeGfas/macchiato/releases/latest">Download</a>
+          <a href="https://github.com/TioComeGfas/macchiato">Source code on GitHub</a>
+        </div>
+        <p class="small">Free. For macOS 14 or later, on Apple silicon and Intel.</p>
+      </div>
+      <img src="images/window.png" width="1480" height="1360" alt="Macchiato window: the Mac will stay awake, with 1 hour and 59 minutes left, and a list of durations.">
+    </div>
+
+    <section>
+      <div class="pour">
+        <div class="tile" id="tile">
+          <svg viewBox="2 4 96 96" aria-hidden="true" data-cup="cupInactive" hidden><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 50 H74 A9.5 9.5 0 0 1 74 69 H67" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 92 H68" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="2 4 96 96" aria-hidden="true" data-cup="cupLight" hidden><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.7 66 H68.3 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 19.7 66 Z" fill="currentColor" fill-rule="evenodd"/><path d="M70 50 H74 A9.5 9.5 0 0 1 74 69 H67" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 92 H68" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 34 C37 27 51 21 44 13" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="2 4 96 96" aria-hidden="true" data-cup="cupMedium" hidden><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 56 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="currentColor" fill-rule="evenodd"/><path d="M70 50 H74 A9.5 9.5 0 0 1 74 69 H67" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 92 H68" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 34 C30 27 44 21 37 13 M51 34 C44 27 58 21 51 13" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="2 4 96 96" aria-hidden="true" data-cup="cupStrong"><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="currentColor" fill-rule="evenodd"/><path d="M70 50 H74 A9.5 9.5 0 0 1 74 69 H67" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 92 H68" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 34 C24 27 38 21 31 13 M44 34 C37 27 51 21 44 13 M57 34 C50 27 64 21 57 13" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="2 4 96 96" aria-hidden="true" data-cup="cupExtraStrong" hidden><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 44 H70 V57 A25 25 0 0 1 45 82 H43 A25 25 0 0 1 18 57 Z M48 47 L33 65 H42 L39 79 L55 60 H46 Z" fill="currentColor" fill-rule="evenodd"/><path d="M70 50 H74 A9.5 9.5 0 0 1 74 69 H67" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 92 H68" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 34 C24 27 38 21 31 13 M44 34 C37 27 51 21 44 13 M57 34 C50 27 64 21 57 13" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h2>The cup tells you how long is left</h2>
+          <p class="muted">Choose how long to stay awake. The coffee goes down as time runs out, also in the menu bar.</p>
+          <div class="durations">
+            <button type="button" aria-pressed="false" data-cup="cupExtraStrong" data-text="A bolt: it stays awake until you turn it off.">Indefinitely</button>
+            <button type="button" aria-pressed="false" data-cup="cupStrong" data-text="A full cup: more than an hour left.">5 hours</button>
+            <button type="button" aria-pressed="true" data-cup="cupStrong" data-text="A full cup: more than an hour left.">2 hours</button>
+            <button type="button" aria-pressed="false" data-cup="cupMedium" data-text="Half a cup: up to an hour left.">1 hour</button>
+            <button type="button" aria-pressed="false" data-cup="cupMedium" data-text="Half a cup: up to an hour left.">30 minutes</button>
+            <button type="button" aria-pressed="false" data-cup="cupLight" data-text="The last sip: 15 minutes or less.">15 minutes</button>
+            <button type="button" aria-pressed="false" data-cup="cupLight" data-text="The last sip: 15 minutes or less.">10 minutes</button>
+            <button type="button" aria-pressed="false" data-cup="cupLight" data-text="The last sip: 15 minutes or less.">5 minutes</button>
+            <button type="button" aria-pressed="false" data-cup="cupInactive" data-text="An empty cup: your Mac can go to sleep.">Off</button>
+          </div>
+          <p id="meaning" aria-live="polite">A full cup: more than an hour left.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Small on purpose</h2>
+      <div class="facts">
+        <div><h3>About 13 MB of memory</h3><p>That is what it uses in the menu bar, also after you close its window.</p></div>
+        <div><h3>No network, no data collected</h3><p>It runs in the App Sandbox and has no access to the internet.</p></div>
+        <div><h3>67 languages</h3><p>It follows the language of your Mac. The translations were generated by AI, and corrections are welcome.</p></div>
+        <div><h3>Works with AppleScript</h3><p>Turn it on for the time a script needs, and off when it ends.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Install</h2>
+      <ol>
+        <li>Download the latest version and unzip it.</li>
+        <li>Move Macchiato to Applications and open it.</li>
+      </ol>
+      <p>The downloads are not notarized by Apple, so macOS may refuse to open the app. If that happens, remove the quarantine in Terminal:</p>
+      <pre><code>xattr -dr com.apple.quarantine /Applications/Macchiato.app</code></pre>
+      <p class="muted">Do this only with a copy downloaded from the <a href="https://github.com/TioComeGfas/macchiato/releases">official releases</a>.</p>
+    </section>
+  </main>
+  <footer>
+    Free and open source under the <a href="https://github.com/TioComeGfas/macchiato/blob/HEAD/LICENSE">MIT license</a>. Based on Caffeine by Tomas Franzén (Lighthead Software) and Michael Jones (IntelliScape Computer Solutions). Mac and macOS are trademarks of Apple Inc.
+  </footer>
+  <script>
+    const tile = document.getElementById("tile");
+    const buttons = document.querySelectorAll(".durations button");
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      buttons.forEach((other) => other.setAttribute("aria-pressed", other === button));
+      tile.querySelectorAll("svg").forEach((cup) => cup.toggleAttribute("hidden", cup.dataset.cup !== button.dataset.cup));
+      tile.classList.toggle("off", button.dataset.cup === "cupInactive");
+      document.getElementById("meaning").textContent = button.dataset.text;
+    }));
+  </script>
+</body>
+</html>

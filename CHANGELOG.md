@@ -8,6 +8,7 @@
 - Main window to use and set up the app; the Dock icon appears while it is open.
 - The cup shows the charge according to the time left; the strongest one means that the activation never expires.
 - Interface in 67 languages, following the language of the Mac.
+- Website with the download, the support page and the privacy policy.
 - Automatic checks for every pull request and automatic releases with the binary.
 - MIT license, contribution guide, code of conduct, security policy, and issue and pull request templates.
 - Window with the look of System Settings, built with native components that follow the design of each macOS version.
