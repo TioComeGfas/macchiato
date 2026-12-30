@@ -33,6 +33,8 @@ Requiere macOS 27.2 y Xcode 27.3. No tiene dependencias externas.
 xcodebuild test -project Macchiato.xcodeproj -scheme Macchiato -destination 'platform=macOS' -only-testing:MacchiatoTests
 ```
 
+El icono se edita en `design/AppIcon.svg` y se regenera con `swift design/render-app-icon.swift`.
+
 `MacchiatoUITests` necesita que autorices la automatización de UI cuando macOS lo pida.
 
 ## Créditos

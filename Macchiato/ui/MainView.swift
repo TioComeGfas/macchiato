@@ -24,7 +24,7 @@ private struct ActivationSection: View {
     var body: some View {
         VStack(spacing: 16) {
             VStack(spacing: 4) {
-                Image(systemName: store.state.isActive ? "cup.and.heat.waves.fill" : "cup.and.saucer")
+                Image(store.state.isActive ? .cupActive : .cupInactive)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 64)

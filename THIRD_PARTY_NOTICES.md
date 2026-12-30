@@ -2,7 +2,7 @@
 
 ## Caffeine
 
-Macchiato es una migración de Caffeine 1.1.4 y reutiliza sus iconos. Icono de la app: Trevor Kay. Iconos de la barra de menús: Andrew Kerr.
+Macchiato es una migración de Caffeine 1.1.4. Los iconos son propios.
 
 ```text
 MIT License
