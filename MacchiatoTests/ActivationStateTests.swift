@@ -42,6 +42,12 @@ struct ActivationStateTests {
         #expect(ActivationState.inactive.strength(now: now) == nil)
     }
 
+    @Test func RF14_eachDurationShowsItsStrength() {
+        #expect(ActivationDuration.allCases.map(\.strength) == [
+            .extraStrong, .light, .light, .light, .medium, .medium, .strong, .strong
+        ])
+    }
+
     @Test func RF05_offersTheOriginalDurations() {
         #expect(ActivationDuration.allCases.map(\.seconds) == [0, 300, 600, 900, 1800, 3600, 7200, 18000])
     }

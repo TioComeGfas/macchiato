@@ -6,7 +6,7 @@ A menu bar utility that keeps your Mac from going to sleep, dimming the screen o
 
 ## Usage
 
-The main window shows the state and the time left, lets you turn Macchiato on or off or choose a duration, and holds the settings: default duration, start at login, activate at launch and whether the window opens at launch. When you close it, the app stays in the menu bar:
+The main window looks like System Settings and follows the design of your macOS version. It shows the state and the time left, lets you turn Macchiato on or off or choose a duration, and holds the settings: default duration, start at login, activate at launch and whether the window opens at launch. When you close it, the app stays in the menu bar:
 
 - **Click** the cup to turn it on or off. An empty cup means that your Mac can sleep. With coffee, it stays awake: the level drops as time runs out, and a bolt means that it never expires.
 - **Right-click, ⌘-click or ⌃-click** for the quick actions: "Activate for", open the window and quit.

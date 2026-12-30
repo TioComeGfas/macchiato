@@ -1,92 +1,58 @@
 import SwiftUI
 
+/// Laid out like System Settings. It uses only system containers and controls,
+/// so that it always has the look of the macOS version it runs on.
 struct MainView: View {
     let activation: ActivationStore
     let preferences: PreferencesStore
 
+    @State private var pane = MainPane.activation
+
     var body: some View {
-        VStack(spacing: 20) {
-            ActivationSection(store: activation)
-            Divider()
-            SettingsSection(store: preferences)
+        NavigationSplitView {
+            List(MainPane.allCases, selection: $pane) { pane in
+                Label {
+                    Text(pane.title)
+                } icon: {
+                    IconTile(image: pane.icon, color: pane.color, size: 20)
+                }
+            }
+            .toolbar(removing: .sidebarToggle)
+            .navigationSplitViewColumnWidth(min: 210, ideal: 220, max: 280)
+        } detail: {
+            switch pane {
+            case .activation: ActivationPane(store: activation)
+            case .general: GeneralPane(store: preferences)
+            }
         }
-        .padding(24)
-        .frame(width: 420)
+        .frame(minWidth: 680, minHeight: 440)
     }
 }
 
-/// Current state and the controls that change it.
-private struct ActivationSection: View {
-    let store: ActivationStore
+enum MainPane: CaseIterable, Identifiable {
+    case activation
+    case general
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 4)
+    var id: Self { self }
 
-    var body: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 4) {
-                Image(.cup(store.strength))
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 64)
-                    .foregroundStyle(store.state.isActive ? Color.accentColor : .secondary)
-                    .accessibilityHidden(true)
-                Text(store.state.isActive ? "Your Mac will stay awake" : "Your Mac can go to sleep")
-                    .font(.title2.bold())
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    Text(store.state.statusText(now: context.date) ?? String(localized: "Macchiato is off"))
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Button(action: store.toggle) {
-                Text(store.state.isActive ? "Turn Off" : "Turn On")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .keyboardShortcut(.defaultAction)
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Activate for").font(.headline)
-                LazyVGrid(columns: columns, spacing: 8) {
-                    ForEach(ActivationDuration.allCases) { duration in
-                        Button { store.activate(seconds: duration.seconds) } label: {
-                            Text(duration.title)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.8)
-                                .frame(maxWidth: .infinity)
-                        }
-                    }
-                }
-            }
+    var title: String {
+        switch self {
+        case .activation: String(localized: "Keep Awake")
+        case .general: String(localized: "General")
         }
     }
-}
 
-private struct SettingsSection: View {
-    @Bindable var store: PreferencesStore
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Settings").font(.headline)
-            Picker("Default duration:", selection: $store.defaultDuration) {
-                ForEach(ActivationDuration.allCases) { Text($0.title).tag($0) }
-            }
-            .fixedSize()
-            Toggle("Automatically start Macchiato at login", isOn: Binding(
-                get: { store.startsAtLogin },
-                set: { store.setStartsAtLogin($0) }
-            ))
-            if let message = store.loginItemMessage {
-                Text(message)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Toggle("Activate Macchiato at launch", isOn: $store.activatesAtLaunch)
-            Toggle("Show this window at launch", isOn: $store.showsWindowAtLaunch)
+    var icon: Image {
+        switch self {
+        case .activation: Image(.cup(.strong))
+        case .general: Image(systemName: "gearshape")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    var color: Color {
+        switch self {
+        case .activation: .blue
+        case .general: .gray
+        }
     }
 }

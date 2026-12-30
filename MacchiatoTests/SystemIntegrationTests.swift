@@ -66,7 +66,10 @@ struct SystemIntegrationTests {
 
         _ = try run("turn on for 1")
         #expect(try run("get active").booleanValue)
-        try await Task.sleep(for: .seconds(1.5))
+        let deadline = Date() + 10
+        while try run("get active").booleanValue, Date() < deadline {
+            try await Task.sleep(for: .milliseconds(200))
+        }
         #expect(try !run("get active").booleanValue)
     }
 

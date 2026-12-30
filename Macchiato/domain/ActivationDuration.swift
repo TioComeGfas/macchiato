@@ -16,6 +16,9 @@ enum ActivationDuration: Int, CaseIterable, Identifiable {
     /// Zero means that the activation never expires.
     var seconds: TimeInterval { TimeInterval(rawValue * 60) }
 
+    /// Strength of a cup just served with this duration.
+    var strength: CoffeeStrength { CoffeeStrength(remaining: self == .indefinitely ? nil : seconds) }
+
     var title: String {
         switch self {
         case .indefinitely: String(localized: "Indefinitely")

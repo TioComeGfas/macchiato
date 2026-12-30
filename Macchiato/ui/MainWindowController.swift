@@ -30,13 +30,22 @@ final class MainWindowController: NSObject, NSWindowDelegate {
     }
 
     private func makeWindow() -> NSWindow {
-        let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable, .miniaturizable],
-                              backing: .buffered, defer: false)
+        let window = NSWindow(
+            contentRect: .zero,
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
         window.title = "Macchiato"
         window.isReleasedWhenClosed = false
         window.delegate = self
-        window.contentViewController = NSHostingController(
-            rootView: MainView(activation: activation, preferences: preferences))
+        // The pane shows its own title, as in System Settings.
+        window.titleVisibility = .hidden
+        window.toolbarStyle = .unified
+        let content = NSHostingController(rootView: MainView(activation: activation, preferences: preferences))
+        content.sceneBridgingOptions = .toolbars
+        window.contentViewController = content
+        window.setContentSize(NSSize(width: 740, height: 680))
         window.center()
         return window
     }

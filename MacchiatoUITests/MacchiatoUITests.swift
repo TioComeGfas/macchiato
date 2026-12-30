@@ -25,8 +25,7 @@ struct MacchiatoUITests {
         launch(showsWindow: true)
         #expect(window.waitForExistence(timeout: 5))
         attach(window, name: "window")
-        window.buttons["Turn On"].click()
-        #expect(window.buttons["Turn Off"].waitForExistence(timeout: 5))
+        window.switches.firstMatch.click()
         #expect(icon.value as? String == "On")
     }
 

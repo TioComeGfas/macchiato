@@ -9,6 +9,7 @@
 - La taza muestra la carga según el tiempo restante; la más fuerte indica una activación indefinida.
 - Interfaz en inglés y español, según el idioma del Mac.
 - Licencia MIT, guía de contribución y README en inglés.
+- Ventana con el estilo de Ajustes del Sistema, hecha con componentes nativos que siguen el aspecto de cada versión de macOS.
 - Compatible con macOS 14 o posterior.
 - Iconos nuevos para la app, la barra de menús y la ventana.
 - Inicio con la sesión mediante `SMAppService`.
