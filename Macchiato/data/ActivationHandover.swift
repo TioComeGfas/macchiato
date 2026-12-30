@@ -4,10 +4,8 @@ import AppKit
 /// same record: the new process says when it is ready, and the previous one has the last word.
 struct ActivationHandover {
     enum Outcome {
-        /// The app was not launched to replace another process.
         case notOffered
         case accepted
-        /// The previous process goes on, so this one must quit.
         case rejected
     }
 
@@ -42,10 +40,8 @@ struct ActivationHandover {
         self.isRunning = isRunning
     }
 
-    /// True when a living process waits for this one to replace it.
     var isOffered: Bool { record.map { isRunning($0.predecessor) } ?? false }
 
-    /// `launch` starts the new process and returns how to know whether it is still alive.
     /// True when the new process has taken over and this one must quit.
     func offer(
         _ state: ActivationState, canLeave: () -> Bool, launch: () async throws -> (() -> Bool)
@@ -76,7 +72,6 @@ struct ActivationHandover {
         return false
     }
 
-    /// `restore` returns false when the activation cannot go on in this process.
     func accept(restore: (ActivationState) -> Bool) async -> Outcome {
         guard isOffered, let offer = record else { return .notOffered }
         guard offer.phase == .offered else {

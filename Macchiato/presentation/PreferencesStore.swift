@@ -27,7 +27,6 @@ final class PreferencesStore {
         refreshLoginItem()
     }
 
-    /// The user can also change it in System Settings.
     func refreshLoginItem() {
         let status = loginItem.status
         startsAtLogin = status != .disabled

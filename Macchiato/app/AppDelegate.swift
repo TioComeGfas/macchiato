@@ -5,7 +5,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let preferences: Preferences
     private let scheduler = TimerTaskScheduler()
     private let session = WorkspaceUserSession()
-    /// Created with the window: most of the time the app is only in the menu bar.
     private lazy var mainWindow = makeMainWindow()
     private lazy var memoryReclaimer = MemoryReclaimer(
         scheduler: scheduler,
@@ -62,7 +61,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func openWindow() { mainWindow.show() }
 
-    /// True while replacing the process would interrupt the user, or would start it in the background session.
     private var isBusy: Bool {
         !session.isInForeground
             || RunLoop.main.currentMode == .eventTracking
@@ -86,8 +84,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         controller.onVisibilityChange = { [weak self] in self?.memoryReclaimer.windowVisibilityChanged($0) }
         return controller
     }
-
-    // MARK: AppleScript property `active`
 
     func application(_ sender: NSApplication, delegateHandlesKey key: String) -> Bool {
         key == "isMacchiatoActive"

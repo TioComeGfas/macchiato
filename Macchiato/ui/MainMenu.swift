@@ -1,6 +1,5 @@
 import AppKit
 
-/// Menu bar of the app, visible while its window is open.
 enum MainMenu {
     static func make() -> NSMenu {
         let appMenu = NSMenu()

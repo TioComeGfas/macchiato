@@ -1,6 +1,5 @@
 import AppKit
 
-/// Quick actions of the status item; everything else is in the window.
 final class StatusMenu: NSMenu, NSMenuDelegate {
     private let store: ActivationStore
     private let onOpenWindow: () -> Void

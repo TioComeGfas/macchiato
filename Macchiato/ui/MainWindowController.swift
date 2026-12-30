@@ -1,7 +1,6 @@
 import AppKit
 import SwiftUI
 
-/// Main window. The app appears in the Dock only while the window is open.
 final class MainWindowController: NSObject, NSWindowDelegate {
     private let activation: ActivationStore
     private let preferences: PreferencesStore
@@ -42,7 +41,6 @@ final class MainWindowController: NSObject, NSWindowDelegate {
         window.title = "Macchiato"
         window.isReleasedWhenClosed = false
         window.delegate = self
-        // The pane shows its own title, as in System Settings.
         window.titleVisibility = .hidden
         window.toolbarStyle = .unified
         let content = NSHostingController(rootView: MainView(activation: activation, preferences: preferences))

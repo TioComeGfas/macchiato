@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Current state and the controls that change it.
 struct ActivationPane: View {
     let store: ActivationStore
 

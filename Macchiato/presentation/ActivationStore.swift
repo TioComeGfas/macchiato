@@ -12,9 +12,7 @@ final class ActivationStore {
             onStateChange?(state)
         }
     }
-    /// Weakens as the activation runs out; nil while inactive.
     private(set) var strength: CoffeeStrength?
-    /// Also called when only the strength changes.
     var onStateChange: ((ActivationState) -> Void)?
 
     private let power: PowerAssertion
@@ -58,13 +56,11 @@ final class ActivationStore {
     }
 
     /// Goes on with the activation of a previous process, which already announced it.
-    /// False when macOS refuses to stay awake.
     func restore(_ state: ActivationState) -> Bool {
         guard case .active(let until) = state else { return true }
         return begin(until: until)
     }
 
-    /// False when macOS refuses to stay awake.
     private func begin(until: Date?) -> Bool {
         guard !session.isInForeground || keepAwake() else { return false }
 

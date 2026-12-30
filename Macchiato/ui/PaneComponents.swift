@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// White symbol on a colored rounded square, like the icons of System Settings.
 struct IconTile: View {
     let image: Image
     let color: Color
@@ -18,7 +17,6 @@ struct IconTile: View {
     }
 }
 
-/// First card of a pane.
 struct PaneHeader: View {
     let image: Image
     let color: Color
@@ -40,7 +38,6 @@ struct PaneHeader: View {
     }
 }
 
-/// Row that runs an action when clicked. `accessory` is the symbol that hints at it.
 struct ActionRow: View {
     let title: String
     let icon: Image

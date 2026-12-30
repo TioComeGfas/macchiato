@@ -1,12 +1,9 @@
 import AppKit
 import OSLog
 
-/// Replaces this process with a new one that takes over the activation.
 struct AppRelauncher {
     private let logger = Logger(subsystem: "cl.tiocomegfas.app.macchiato", category: "relaunch")
 
-    /// This process quits only once the new one keeps the Mac awake, and only if `canLeave` is still true.
-    /// Otherwise the new one quits. Returns only in that case.
     func relaunch(handingOver state: ActivationState, canLeave: () -> Bool) async {
         do {
             let isReplaced = try await ActivationHandover().offer(state, canLeave: canLeave) {

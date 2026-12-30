@@ -3,7 +3,6 @@ import Testing
 @testable import Macchiato
 
 struct LocalizationTests {
-    /// Texts of a compiled language. Plurals are kept apart because their value is not a plain string.
     private func texts(_ language: String, _ type: String) throws -> [String: Any] {
         let url = try #require(Bundle.main.url(
             forResource: "Localizable", withExtension: type, subdirectory: nil, localization: language))

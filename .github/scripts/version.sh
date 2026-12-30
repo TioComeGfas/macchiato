@@ -1,5 +1,4 @@
 #!/bin/bash
-# Prints the version of the app as x.y.z.build.
 set -euo pipefail
 project="$(dirname "$0")/../../Macchiato.xcodeproj/project.xcproj"
 
