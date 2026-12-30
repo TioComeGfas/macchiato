@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Macchiato/Assets.xcassets/AppIcon.appiconset/icon_256.png" width="128" alt="Macchiato icon">
+</p>
+
 # Macchiato
 
 A menu bar utility that keeps your Mac from going to sleep, dimming the screen or starting the screen saver. It is a Swift migration of [Caffeine](https://github.com/TioComeGfas/caffeine).
