@@ -23,6 +23,7 @@ jobs:
           persist-credentials: false
       - name: Lint
         run: |
+          diff LICENSE Macchiato/License.txt
           command -v swiftlint > /dev/null || brew install --quiet swiftlint
           swiftlint lint --strict Macchiato MacchiatoTests MacchiatoUITests
       - name: Test

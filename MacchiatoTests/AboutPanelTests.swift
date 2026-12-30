@@ -4,12 +4,14 @@ import Testing
 
 @MainActor
 struct AboutPanelTests {
-    @Test func showsTheLicenseOfCaffeine() throws {
+    @Test func showsTheLicenseWithAllTheAuthors() throws {
         let previous = Set(NSApp.windows)
         NSApp.showAboutPanel(nil)
         let panel = try #require(NSApp.windows.first { !previous.contains($0) && $0.isVisible })
         defer { panel.close() }
         let credits = try #require(textView(in: panel.contentView)).string
+        #expect(credits.contains("Copyright (c) 2026 Fredy Moncada"))
+        #expect(credits.contains("Copyright (c) 2018 Michael Jones, IntelliScape Computer Solutions"))
         #expect(credits.contains("Copyright (c) 2006-2018 Tomas Franzén, Lighthead Software"))
         #expect(credits.contains("Permission is hereby granted"))
     }

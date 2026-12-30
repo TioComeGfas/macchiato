@@ -4,7 +4,7 @@ extension NSApplication {
     @objc func showAboutPanel(_ sender: Any?) {
         let description = String(
             localized: "Prevents your Mac from going to sleep, dimming the screen or starting the screen saver.")
-        let license = Bundle.main.url(forResource: "CaffeineLicense", withExtension: "txt")
+        let license = Bundle.main.url(forResource: "License", withExtension: "txt")
             .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
         let credits = NSAttributedString(
             string: description + "\n\n" + license,
