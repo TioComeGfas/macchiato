@@ -54,14 +54,4 @@ Explain the behavior you expect in the pull request. GitHub Actions lints, tests
 5. When it is merged, GitHub Actions builds the app and publishes the release `v<x.y.z.build>` with the binary and its section of the changelog.
 6. Merge `main` back into `develop`.
 
-The release is signed and notarized with these secrets of the repository, and it is not published if one is missing:
-
-| Secret | Content |
-|---|---|
-| `DEVELOPER_ID_P12` | Developer ID Application certificate with its private key, exported as `.p12` and encoded in Base64 |
-| `DEVELOPER_ID_P12_PASSWORD` | Password of the `.p12` |
-| `NOTARY_KEY` | App Store Connect API key, the content of the `.p8` |
-| `NOTARY_KEY_ID` | Identifier of that key |
-| `NOTARY_ISSUER_ID` | Issuer identifier of the team |
-
 By contributing, you agree that your work is released under the [MIT license](LICENSE).

@@ -15,13 +15,13 @@ Website: [tiocomegfas.github.io/macchiato](https://tiocomegfas.github.io/macchia
 
 Download the latest version from [Releases](https://github.com/TioComeGfas/macchiato/releases), unzip it and move Macchiato to Applications.
 
-The releases are signed and notarized by Apple. If macOS still keeps the app in quarantine and refuses to open it, remove the quarantine in Terminal and open it again:
+The downloads are not notarized by Apple, so macOS may put the app in quarantine and refuse to open it. If that happens, remove the quarantine in Terminal and open it again:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Macchiato.app
 ```
 
-Do this only with a copy downloaded from this repository.
+You can also allow it in System Settings › Privacy & Security. Do this only with a copy downloaded from this repository.
 
 ## Usage
 
