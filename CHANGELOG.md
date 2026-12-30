@@ -1,26 +1,26 @@
 # Changelog
 
-## Sin publicar
+## Unreleased
 
-### Añadido
+### Added
 
-- Migración de Caffeine 1.1.4 a Swift: icono en la barra de menús, activación con duración, AppleScript y notificaciones distribuidas.
-- Ventana principal para usar y configurar la app; el icono del Dock aparece mientras está abierta.
-- La taza muestra la carga según el tiempo restante; la más fuerte indica una activación indefinida.
-- Interfaz en inglés y español, según el idioma del Mac.
-- Licencia MIT, guía de contribución y README en inglés.
-- Ventana con el estilo de Ajustes del Sistema, hecha con componentes nativos que siguen el aspecto de cada versión de macOS.
-- Duraciones ordenadas de la más larga a la más corta.
-- Sección «Acerca de» con la versión, el código en GitHub, cómo contribuir y la licencia.
-- Compatible con macOS 14 o posterior.
-- Iconos nuevos para la app, la barra de menús y la ventana.
-- Inicio con la sesión mediante `SMAppService`.
+- Swift migration of Caffeine 1.1.4: menu bar icon, timed activation, AppleScript and distributed notifications.
+- Main window to use and set up the app; the Dock icon appears while it is open.
+- The cup shows the charge according to the time left; the strongest one means that the activation never expires.
+- Interface in 67 languages, following the language of the Mac.
+- MIT license and contribution guide.
+- Window with the look of System Settings, built with native components that follow the design of each macOS version.
+- Durations listed from the longest to the shortest.
+- About section with the version, the source code on GitHub, how to contribute and the license.
+- Support for macOS 14 or later.
+- New icons for the app, the menu bar and the window.
+- Start at login through `SMAppService`.
 
-### Cambios respecto de Caffeine
+### Changed from Caffeine
 
-- La app se llama Macchiato, también en AppleScript.
-- El menú de la barra contiene sólo acciones rápidas.
-- Ya no pide el permiso de Accesibilidad.
-- Se quitan «Help & Feedback» y sus enlaces a IntelliScape.
-- El bloqueo de suspensión se libera mientras otro usuario de macOS usa la pantalla.
-- Las notificaciones usan el identificador de Macchiato y llevan la duración en `object`.
+- The app is called Macchiato, also in AppleScript.
+- The menu bar menu holds only quick actions.
+- The Accessibility permission is no longer requested.
+- "Help & Feedback" and its links to IntelliScape are gone.
+- Sleep is allowed again while another macOS user is using the screen.
+- Notifications use the Macchiato identifier and carry the duration in `object`.

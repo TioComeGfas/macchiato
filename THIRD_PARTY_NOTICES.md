@@ -1,8 +1,8 @@
-# Avisos de terceros
+# Third-party notices
 
 ## Caffeine
 
-Macchiato es una migración de Caffeine 1.1.4. Los iconos son propios.
+Macchiato is a migration of Caffeine 1.1.4. The icons are original.
 
 ```text
 MIT License
