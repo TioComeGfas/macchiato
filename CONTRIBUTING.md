@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome, in English or Spanish.
+Issues and pull requests are welcome, in English or Spanish. Everybody who takes part follows the [code of conduct](CODE_OF_CONDUCT.md), and contributions are published under the [MIT license](LICENSE) of the project. Report vulnerabilities as [SECURITY.md](SECURITY.md) explains.
 
 ## Build and test
 

@@ -4,7 +4,10 @@
 
 # Macchiato
 
-A menu bar utility that keeps your Mac from going to sleep, dimming the screen or starting the screen saver. It is a Swift migration of [Caffeine](https://github.com/TioComeGfas/caffeine).
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-lightgrey.svg)
+
+A free and open source menu bar utility that keeps your Mac from going to sleep, dimming the screen or starting the screen saver. It is a Swift migration of [Caffeine](https://github.com/TioComeGfas/caffeine).
 
 ## Usage
 

@@ -9,7 +9,7 @@
 - The cup shows the charge according to the time left; the strongest one means that the activation never expires.
 - Interface in 67 languages, following the language of the Mac.
 - Automatic checks for every pull request and automatic releases with the binary.
-- MIT license and contribution guide.
+- MIT license, contribution guide, code of conduct, security policy, and issue and pull request templates.
 - Window with the look of System Settings, built with native components that follow the design of each macOS version.
 - Durations listed from the longest to the shortest.
 - Low memory use in the menu bar: about 13 MB, also after closing the window, when it used to stay at 33 MB.
