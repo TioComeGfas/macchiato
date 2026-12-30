@@ -4,11 +4,13 @@
 
 ### Añadido
 
-- Migración de Caffeine 1.1.4 a Swift: icono en la barra de menús, activación con duración, preferencias, AppleScript y notificaciones distribuidas.
+- Migración de Caffeine 1.1.4 a Swift: icono en la barra de menús, activación con duración, AppleScript y notificaciones distribuidas.
+- Ventana principal para usar y configurar la app; el icono del Dock aparece mientras está abierta.
 - Inicio con la sesión mediante `SMAppService`.
 
 ### Cambios respecto de Caffeine
 
+- El menú de la barra contiene sólo acciones rápidas.
 - Ya no pide el permiso de Accesibilidad.
 - Se quitan «Help & Feedback» y sus enlaces a IntelliScape.
 - El bloqueo de suspensión se libera mientras otro usuario de macOS usa la pantalla.

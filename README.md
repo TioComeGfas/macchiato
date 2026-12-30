@@ -4,9 +4,11 @@ Utilidad de barra de menús que impide que el Mac se suspenda, atenúe la pantal
 
 ## Uso
 
+La ventana principal muestra el estado y el tiempo restante, permite encender, apagar o elegir una duración, y contiene la configuración: duración por defecto, inicio con la sesión, activación al abrir y si la ventana se muestra al abrir. Al cerrarla, la app sigue en la barra de menús:
+
 - **Clic** en la taza: activa o desactiva. Taza llena = el Mac no se suspende.
-- **Clic derecho, ⌘-clic o ⌃-clic:** menú con el tiempo restante y «Activate for».
-- **Doble clic rápido**, o volver a abrir la app: preferencias (inicio con la sesión, activación al abrir y duración por defecto).
+- **Clic derecho, ⌘-clic o ⌃-clic:** acciones rápidas: «Activate for», abrir la ventana y salir.
+- **Doble clic rápido**, o volver a abrir la app: ventana principal.
 
 No necesita el permiso de Accesibilidad. No impide la suspensión al cerrar la tapa ni al elegir Suspender.
 
