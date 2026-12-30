@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read the version and its changes
+        run: |
+          version=$(.github/scripts/version.sh)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          .github/scripts/changelog.sh "$version" > notes.md
+          cat >> notes.md <<'EOF'
+
+          ### Install
+
+          Unzip the file and move Macchiato to Applications. This build is not notarized by Apple: the first time, macOS blocks it and you have to allow it in System Settings › Privacy & Security.
+          EOF
+      - name: Build
+        run: >
+          xcodebuild build -project Macchiato.xcodeproj -scheme Macchiato
+          -destination 'generic/platform=macOS' -derivedDataPath build
+          -configuration Release -quiet
+      - name: Package
+        run: |
+          app=build/Build/Products/Release/Macchiato.app
+          codesign --verify --deep --strict "$app"
+          ditto -c -k --keepParent "$app" "Macchiato-$VERSION.zip"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "v$VERSION" "Macchiato-$VERSION.zip"
+          --target "$GITHUB_SHA" --title "Macchiato $VERSION" --notes-file notes.md

@@ -40,6 +40,17 @@ Texts live in `Macchiato/Localizable.xcstrings` and `Macchiato/InfoPlist.xcstrin
 - The version is always shown as `x.y.z.build`: `MARKETING_VERSION` holds `x.y.z` and `CURRENT_PROJECT_VERSION` the build.
 - The app icon is `design/AppIcon.svg`. Regenerate the PNG files with `swift design/render-app-icon.swift`.
 
-Explain the behavior you expect in the pull request.
+Explain the behavior you expect in the pull request. GitHub Actions lints, tests and builds every pull request.
+
+## Release
+
+`main` holds only released versions, and it only accepts pull requests from `release/<version>`:
+
+1. Create `release/<x.y.z.build>` from `develop`, for example `release/1.0.0.1`.
+2. Set that version in `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`, in every target.
+3. In `CHANGELOG.md`, rename `## Unreleased` to `## <x.y.z.build>`.
+4. Open the pull request against `main`. A check rejects it if the branch, the version and the changelog do not match, or if the version is already released.
+5. When it is merged, GitHub Actions builds the app and publishes the release `v<x.y.z.build>` with the binary and its section of the changelog.
+6. Merge `main` back into `develop`.
 
 By contributing, you agree that your work is released under the [MIT license](LICENSE).
