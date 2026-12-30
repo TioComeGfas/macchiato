@@ -3,7 +3,6 @@ import IOKit.pwr_mgt
 import Testing
 @testable import Macchiato
 
-/// Runs inside the sandboxed app, against the real delegate, macOS assertions and AppleScript.
 @MainActor
 @Suite(.serialized)
 struct SystemIntegrationTests {

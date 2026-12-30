@@ -1,5 +1,4 @@
 #!/bin/bash
-# Checks that an app can be distributed: valid signature, sandboxed and closed to debuggers.
 set -euo pipefail
 codesign --verify --deep --strict "$1"
 entitlements=$(codesign -d --entitlements - --xml "$1" 2> /dev/null)

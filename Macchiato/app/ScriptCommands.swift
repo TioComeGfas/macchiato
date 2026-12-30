@@ -1,6 +1,6 @@
 import AppKit
 
-/// AppleScript `turn on [for seconds]`. The class names are the ones in Macchiato.sdef.
+/// Macchiato.sdef refers to these classes by name.
 @objc(TurnOnScriptCommand)
 final class TurnOnScriptCommand: NSScriptCommand {
     nonisolated override func performDefaultImplementation() -> Any? {
@@ -12,7 +12,6 @@ final class TurnOnScriptCommand: NSScriptCommand {
     }
 }
 
-/// AppleScript `turn off`.
 @objc(TurnOffScriptCommand)
 final class TurnOffScriptCommand: NSScriptCommand {
     nonisolated override func performDefaultImplementation() -> Any? {

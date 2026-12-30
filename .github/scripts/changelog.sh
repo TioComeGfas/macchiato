@@ -1,5 +1,4 @@
 #!/bin/bash
-# Prints the section of CHANGELOG.md of the version given, without its title.
 set -euo pipefail
 changelog="${CHANGELOG:-$(dirname "$0")/../../CHANGELOG.md}"
 

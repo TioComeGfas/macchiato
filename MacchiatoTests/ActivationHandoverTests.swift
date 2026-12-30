@@ -2,7 +2,6 @@ import Foundation
 import Testing
 @testable import Macchiato
 
-/// Runs both processes of a relaunch over the same preferences.
 @MainActor
 final class ActivationHandoverTests {
     private static let predecessorID: pid_t = 100

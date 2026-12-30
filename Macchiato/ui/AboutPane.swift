@@ -2,7 +2,6 @@ import SwiftUI
 
 enum ProjectLink {
     static let repository = "https://github.com/TioComeGfas/macchiato"
-    /// HEAD is the default branch of the repository.
     static let contributing = repository + "/blob/HEAD/CONTRIBUTING.md"
 }
 

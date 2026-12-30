@@ -1,7 +1,5 @@
 import AppKit
 
-/// Cup in the menu bar. A click toggles; a right, ⌘ or ⌃ click opens the menu;
-/// a fast double click opens the window.
 final class StatusItemController: NSObject {
     private static let doubleClickInterval: TimeInterval = 0.2
 
@@ -9,7 +7,6 @@ final class StatusItemController: NSObject {
     private let store: ActivationStore
     private lazy var menu = StatusMenu(store: store, onOpenWindow: onOpenWindow)
     private let onOpenWindow: () -> Void
-    /// Timestamps of the last mouse event handled and of the last click that can start a double click.
     private var lastEvent: TimeInterval?
     private var lastClick: TimeInterval?
 

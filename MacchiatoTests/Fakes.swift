@@ -54,7 +54,6 @@ final class FakeLoginItem: LoginItem {
     }
 }
 
-/// Virtual clock: `advance` runs the tasks that expire on the way.
 @MainActor
 final class FakeScheduler: TaskScheduler {
     final class Entry: ScheduledTask {
@@ -95,7 +94,6 @@ final class FakeScheduler: TaskScheduler {
         now = end
     }
 
-    /// The Mac slept: time went by and no task ran.
     func sleep(_ interval: TimeInterval) {
         now += interval
         for entry in entries { entry.fireDate += interval }

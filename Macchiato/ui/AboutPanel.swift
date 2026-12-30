@@ -1,7 +1,6 @@
 import AppKit
 
 extension NSApplication {
-    /// Standard About panel with a localized description followed by the license of Caffeine, which stays in English.
     @objc func showAboutPanel(_ sender: Any?) {
         let description = String(
             localized: "Prevents your Mac from going to sleep, dimming the screen or starting the screen saver.")

@@ -10,7 +10,6 @@ final class TimerTaskScheduler: TaskScheduler {
         let timer = Timer(timeInterval: interval, repeats: repeats) { _ in
             MainActor.assumeIsolated { action() }
         }
-        // Lets macOS group the wake-ups of the processor.
         if repeats { timer.tolerance = interval / 10 }
         // Common modes: it must also fire while the menu is open.
         RunLoop.main.add(timer, forMode: .common)
