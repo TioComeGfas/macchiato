@@ -14,6 +14,9 @@ extension NSApplication {
                 .foregroundColor: NSColor.labelColor
             ]
         )
-        orderFrontStandardAboutPanel(options: [.credits: credits])
+        // An empty build hides the parentheses that the panel adds after the version.
+        orderFrontStandardAboutPanel(options: [
+            .credits: credits, .applicationVersion: AppVersion.text(), .version: ""
+        ])
     }
 }

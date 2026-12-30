@@ -19,7 +19,7 @@ struct AboutPane: View {
                         .accessibilityHidden(true)
                     Text(verbatim: "Macchiato")
                         .font(.title2.bold())
-                    Text("Version \(version)")
+                    Text("Version \(AppVersion.text())")
                         .foregroundStyle(.secondary)
                     Text("Open source")
                         .foregroundStyle(.secondary)
@@ -45,10 +45,6 @@ struct AboutPane: View {
             }
         }
         .formStyle(.grouped)
-    }
-
-    private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
     private func row(_ title: LocalizedStringResource, _ symbol: String, _ color: Color,

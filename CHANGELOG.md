@@ -11,6 +11,7 @@
 - MIT license and contribution guide.
 - Window with the look of System Settings, built with native components that follow the design of each macOS version.
 - Durations listed from the longest to the shortest.
+- Version shown as `x.y.z.build`.
 - About section with the version, the source code on GitHub, how to contribute and the license.
 - Support for macOS 14 or later.
 - New icons for the app, the menu bar and the window.
