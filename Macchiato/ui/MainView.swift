@@ -23,6 +23,7 @@ struct MainView: View {
             switch pane {
             case .activation: ActivationPane(store: activation)
             case .general: GeneralPane(store: preferences)
+            case .about: AboutPane()
             }
         }
         .frame(minWidth: 680, minHeight: 440)
@@ -32,6 +33,7 @@ struct MainView: View {
 enum MainPane: CaseIterable, Identifiable {
     case activation
     case general
+    case about
 
     var id: Self { self }
 
@@ -39,6 +41,7 @@ enum MainPane: CaseIterable, Identifiable {
         switch self {
         case .activation: "Macchiato"
         case .general: String(localized: "General")
+        case .about: String(localized: "About")
         }
     }
 
@@ -46,13 +49,14 @@ enum MainPane: CaseIterable, Identifiable {
         switch self {
         case .activation: Image(.cup(.strong))
         case .general: Image(systemName: "gearshape")
+        case .about: Image(systemName: "info.circle")
         }
     }
 
     var color: Color {
         switch self {
         case .activation: .blue
-        case .general: .gray
+        case .general, .about: .gray
         }
     }
 }

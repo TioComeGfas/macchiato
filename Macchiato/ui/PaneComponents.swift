@@ -39,3 +39,28 @@ struct PaneHeader: View {
         .padding(.vertical, 8)
     }
 }
+
+/// Row that runs an action when clicked. `accessory` is the symbol that hints at it.
+struct ActionRow: View {
+    let title: String
+    let icon: Image
+    let color: Color
+    let accessory: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                IconTile(image: icon, color: color, size: 24)
+                Text(title)
+                Spacer()
+                Image(systemName: accessory)
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}

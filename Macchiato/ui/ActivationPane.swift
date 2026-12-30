@@ -25,7 +25,12 @@ struct ActivationPane: View {
             }
             Section("Activate for") {
                 ForEach(ActivationDuration.allCases) { duration in
-                    DurationRow(duration: duration) { store.activate(seconds: duration.seconds) }
+                    ActionRow(
+                        title: duration.title,
+                        icon: Image(.cup(duration.strength)),
+                        color: .blue,
+                        accessory: "play.fill"
+                    ) { store.activate(seconds: duration.seconds) }
                 }
             }
         }
@@ -37,26 +42,5 @@ struct ActivationPane: View {
             get: { store.state.isActive },
             set: { if $0 != store.state.isActive { store.toggle() } }
         )
-    }
-}
-
-private struct DurationRow: View {
-    let duration: ActivationDuration
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                IconTile(image: Image(.cup(duration.strength)), color: .blue, size: 24)
-                Text(duration.title)
-                Spacer()
-                Image(systemName: "play.fill")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
     }
 }

@@ -161,6 +161,16 @@
         }
       }
     },
+    "About" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de"
+          }
+        }
+      }
+    },
     "About Macchiato" : {
       "localizations" : {
         "es" : {
@@ -231,12 +241,32 @@
         }
       }
     },
+    "Contribute" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contribuir"
+          }
+        }
+      }
+    },
     "Default duration" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duración por defecto"
+          }
+        }
+      }
+    },
+    "Open source" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código abierto"
           }
         }
       }
@@ -267,6 +297,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantener despierto"
+          }
+        }
+      }
+    },
+    "License and credits" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencia y créditos"
           }
         }
       }
@@ -381,12 +421,32 @@
         }
       }
     },
+    "Source code on GitHub" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código fuente en GitHub"
+          }
+        }
+      }
+    },
     "The login item could not be changed: %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo cambiar el ítem de inicio: %@"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión %@"
           }
         }
       }

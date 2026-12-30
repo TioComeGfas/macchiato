@@ -6,7 +6,7 @@ Utilidad de barra de menús que impide que el Mac se suspenda, atenúe la pantal
 
 ## Uso
 
-La ventana principal se parece a Ajustes del Sistema y sigue el diseño de tu versión de macOS. Muestra el estado y el tiempo restante, permite encender, apagar o elegir una duración, y contiene la configuración: duración por defecto, inicio con la sesión, activación al abrir y si la ventana se muestra al abrir. Al cerrarla, la app sigue en la barra de menús:
+La ventana principal se parece a Ajustes del Sistema y sigue el diseño de tu versión de macOS. Muestra el estado y el tiempo restante, permite encender, apagar o elegir una duración, y contiene la configuración: duración por defecto, inicio con la sesión, activación al abrir y si la ventana se muestra al abrir. La sección «Acerca de» enlaza a este repositorio. Al cerrarla, la app sigue en la barra de menús:
 
 - **Clic** en la taza: activa o desactiva. Taza vacía = el Mac puede suspenderse. Con café, no se suspende; la carga baja con el tiempo restante y el rayo indica que es indefinido.
 - **Clic derecho, ⌘-clic o ⌃-clic:** acciones rápidas: «Activate for», abrir la ventana y salir.
