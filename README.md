@@ -1,7 +1,5 @@
 # Macchiato
 
-**English** · [Español](README.es.md)
-
 A menu bar utility that keeps your Mac from going to sleep, dimming the screen or starting the screen saver. It is a Swift migration of [Caffeine](https://github.com/TioComeGfas/caffeine).
 
 ## Usage
@@ -14,7 +12,7 @@ The main window looks like System Settings and follows the design of your macOS 
 
 It does not need the Accessibility permission. It does not prevent sleep when you close the lid or choose Sleep.
 
-The app is available in English and Spanish and follows the language of your Mac.
+The app is available in 67 languages, right-to-left ones included, and follows the language of your Mac. You can choose another one for Macchiato in System Settings › General › Language & Region. Most translations have not been reviewed by native speakers yet: [corrections are welcome](CONTRIBUTING.md#translate).
 
 ## Automation
 

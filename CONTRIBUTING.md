@@ -22,18 +22,18 @@ CODE_SIGN_IDENTITY = Apple Development
 
 ## Translate
 
-Texts live in `Macchiato/Localizable.xcstrings` and `Macchiato/InfoPlist.xcstrings`. To add a language:
+Texts live in `Macchiato/Localizable.xcstrings` and `Macchiato/InfoPlist.xcstrings`. Most languages have not been reviewed by a native speaker, so corrections are very welcome. The names of the durations come from macOS. To add a language:
 
 1. Open both files in Xcode, press **+** and choose the language.
 2. Translate every entry, including the plurals.
-3. Copy `Macchiato/en.lproj/Credits.rtf` to `<language>.lproj` and translate the text above the license. Keep the license in English.
-4. Run the app in that language and check that nothing is cut off.
+3. Run the app in that language and check that nothing is cut off.
 
 ## Propose a change
 
 - Branch from `develop` and open the pull request against it.
 - Add tests for new behavior and keep `swiftlint` clean.
-- New visible texts need English and Spanish.
+- New visible texts need a translation in every language; a test checks that none is missing.
+- Documentation is written only in English.
 - Update both READMEs and `CHANGELOG.md` when users will notice the change.
 - The app icon is `design/AppIcon.svg`. Regenerate the PNG files with `swift design/render-app-icon.swift`.
 

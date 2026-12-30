@@ -40,8 +40,8 @@ struct AboutPane: View {
                     title: String(localized: "License and credits"),
                     icon: Image(systemName: "doc.text.fill"),
                     color: .gray,
-                    accessory: "chevron.right"
-                ) { NSApp.orderFrontStandardAboutPanel(nil) }
+                    accessory: "chevron.forward"
+                ) { NSApp.showAboutPanel(nil) }
             }
         }
         .formStyle(.grouped)
@@ -54,7 +54,7 @@ struct AboutPane: View {
     private func row(_ title: LocalizedStringResource, _ symbol: String, _ color: Color,
                      action: @escaping () -> Void) -> some View {
         ActionRow(title: String(localized: title), icon: Image(systemName: symbol), color: color,
-                  accessory: "arrow.up.right", action: action)
+                  accessory: "arrow.up.forward", action: action)
             .accessibilityAddTraits(.isLink)
     }
 

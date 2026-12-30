@@ -9,7 +9,7 @@ enum MainMenu {
 
         appMenu.addItem(
             withTitle: String(localized: "About Macchiato"),
-            action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
+            action: #selector(NSApplication.showAboutPanel(_:)),
             keyEquivalent: ""
         )
         appMenu.addItem(.separator())

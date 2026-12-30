@@ -23,6 +23,23 @@ struct ActivationStateTests {
         #expect(state.statusText(now: now, bundle: try bundle("es")) == spanish)
     }
 
+    @Test(arguments: [
+        ("ru", 120.0, "Осталось: 2 минуты"), ("ru", 300, "Осталось: 5 минут"), ("pl", 60, "Pozostało: 1 minuta"),
+        ("ja", 300, "残り: 5分"), ("de", 18_000, "Verbleibend: 05:00")
+    ])
+    func RF16_remainingTimeFollowsTheLanguagePlurals(language: String, seconds: TimeInterval, text: String) throws {
+        let state = ActivationState.active(until: now + seconds)
+        let locale = Locale(identifier: language)
+        #expect(state.statusText(now: now, bundle: try bundle(language), locale: locale) == text)
+    }
+
+    @Test(arguments: [("en", "2 hours", "30 minutes"), ("es", "2 horas", "30 minutos"), ("cs", "2 hodiny", "30 minut")])
+    func RF05_RF16_durationsAreNamedInEachLanguage(language: String, hours: String, minutes: String) {
+        let locale = Locale(identifier: language)
+        #expect(ActivationDuration.twoHours.title(locale: locale) == hours)
+        #expect(ActivationDuration.thirtyMinutes.title(locale: locale) == minutes)
+    }
+
     @Test func RF06_RF16_withoutExpirationOrInactive() throws {
         let state = ActivationState.active(until: nil)
         #expect(state.statusText(now: now, bundle: try bundle("en")) == "Macchiato is active")

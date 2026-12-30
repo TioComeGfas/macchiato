@@ -20,16 +20,12 @@ enum ActivationDuration: Int, CaseIterable, Identifiable {
     /// Strength of a cup just served with this duration.
     var strength: CoffeeStrength { CoffeeStrength(remaining: self == .indefinitely ? nil : seconds) }
 
-    var title: String {
-        switch self {
-        case .indefinitely: String(localized: "Indefinitely")
-        case .fiveMinutes: String(localized: "5 minutes")
-        case .tenMinutes: String(localized: "10 minutes")
-        case .fifteenMinutes: String(localized: "15 minutes")
-        case .thirtyMinutes: String(localized: "30 minutes")
-        case .oneHour: String(localized: "1 hour")
-        case .twoHours: String(localized: "2 hours")
-        case .fiveHours: String(localized: "5 hours")
-        }
+    var title: String { title(locale: .current) }
+
+    /// The system names the units, with the plurals and digits of each language.
+    func title(locale: Locale) -> String {
+        guard self != .indefinitely else { return String(localized: "Indefinitely") }
+        return Duration.seconds(seconds)
+            .formatted(.units(allowed: [.hours, .minutes], width: .wide).locale(locale))
     }
 }
