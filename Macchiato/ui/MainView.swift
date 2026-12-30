@@ -37,7 +37,7 @@ enum MainPane: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .activation: String(localized: "Keep Awake")
+        case .activation: "Macchiato"
         case .general: String(localized: "General")
         }
     }
