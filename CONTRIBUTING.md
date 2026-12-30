@@ -36,7 +36,7 @@ Texts live in `Macchiato/Localizable.xcstrings` and `Macchiato/InfoPlist.xcstrin
 - Add tests for new behavior and keep `swiftlint` clean.
 - New visible texts need a translation in every language; a test checks that none is missing.
 - Documentation is written only in English.
-- Update both READMEs and `CHANGELOG.md` when users will notice the change.
+- Update `README.md` and `CHANGELOG.md` when users will notice the change.
 - The version is always shown as `x.y.z.build`: `MARKETING_VERSION` holds `x.y.z` and `CURRENT_PROJECT_VERSION` the build.
 - The app icon is `design/AppIcon.svg`. Regenerate the PNG files with `swift design/render-app-icon.swift`.
 
