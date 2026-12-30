@@ -1,0 +1,38 @@
+# Macchiato
+
+Utilidad de barra de menús que impide que el Mac se suspenda, atenúe la pantalla o inicie el salvapantallas. Es la migración a Swift de [Caffeine](https://github.com/TioComeGfas/caffeine).
+
+## Uso
+
+- **Clic** en la taza: activa o desactiva. Taza llena = el Mac no se suspende.
+- **Clic derecho, ⌘-clic o ⌃-clic:** menú con el tiempo restante y «Activate for».
+- **Doble clic rápido**, o volver a abrir la app: preferencias (inicio con la sesión, activación al abrir y duración por defecto).
+
+No necesita el permiso de Accesibilidad. No impide la suspensión al cerrar la tapa ni al elegir Suspender.
+
+## Automatización
+
+```applescript
+tell application "Macchiato"
+    turn on            -- indefinidamente
+    turn on for 3600   -- segundos
+    get active
+    turn off
+end tell
+```
+
+macOS pide el permiso de Automatización la primera vez. La app también publica las notificaciones distribuidas `cl.tiocomegfas.app.macchiato.activation` (con los segundos en `object`, `-1` si es indefinida) y `cl.tiocomegfas.app.macchiato.deactivation`.
+
+## Desarrollo
+
+Requiere macOS 27.2 y Xcode 27.3. No tiene dependencias externas.
+
+```sh
+xcodebuild test -project Macchiato.xcodeproj -scheme Macchiato -destination 'platform=macOS' -only-testing:MacchiatoTests
+```
+
+`MacchiatoUITests` necesita que autorices la automatización de UI cuando macOS lo pida.
+
+## Créditos
+
+Basado en Caffeine, de Tomas Franzén (Lighthead Software) y Michael Jones (IntelliScape Computer Solutions), con licencia MIT. Ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

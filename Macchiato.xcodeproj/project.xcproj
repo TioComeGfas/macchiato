@@ -44,9 +44,11 @@
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_PREVIEWS": "YES",
-        "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "INFOPLIST_FILE": "Config/Info.plist",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.utilities",
+        "INFOPLIST_KEY_LSUIElement": "YES",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "Based on Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions",
         "INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive": "NO",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",

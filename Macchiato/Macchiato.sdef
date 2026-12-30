@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="Macchiato Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
+    <xi:include href="file:///System/Library/ScriptingDefinitions/CocoaStandard.sdef" xpointer="xpointer(/dictionary/suite)"/>
+    <suite name="Macchiato Suite" code="LCaf" description="Commands specific to Macchiato.">
+        <command name="turn on" code="LCafStrt" description="Activate Macchiato.">
+            <cocoa class="TurnOnScriptCommand"/>
+            <parameter name="for" code="for " type="integer" optional="yes" description="Seconds after which Macchiato deactivates itself.">
+                <cocoa key="duration"/>
+            </parameter>
+        </command>
+        <command name="turn off" code="LCafStop" description="Deactivate Macchiato.">
+            <cocoa class="TurnOffScriptCommand"/>
+        </command>
+        <class-extension extends="application" description="The Macchiato application.">
+            <property name="active" code="actv" type="boolean" access="r" description="Is Macchiato active?">
+                <cocoa key="isMacchiatoActive"/>
+            </property>
+        </class-extension>
+    </suite>
+</dictionary>
