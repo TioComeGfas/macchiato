@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Testing
 @testable import Macchiato
 
@@ -47,6 +47,19 @@ struct PreferencesStoreTests {
         #expect(store.loginItemMessage != nil)
         loginItem.status = .enabled
         store.refreshLoginItem()
+        #expect(store.loginItemMessage == nil)
+    }
+}
+
+@MainActor
+struct PreferencesWindowControllerTests {
+    @Test func RF07_refreshesTheLoginItemWhenTheWindowIsFocusedAgain() {
+        let loginItem = FakeLoginItem()
+        loginItem.status = .requiresApproval
+        let store = PreferencesStore(preferences: FakePreferences(), loginItem: loginItem)
+        let controller = PreferencesWindowController(store: store)
+        loginItem.status = .enabled
+        controller.windowDidBecomeKey(Notification(name: NSWindow.didBecomeKeyNotification))
         #expect(store.loginItemMessage == nil)
     }
 }

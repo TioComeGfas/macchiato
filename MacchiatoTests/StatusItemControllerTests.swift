@@ -50,8 +50,28 @@ struct StatusItemControllerTests {
         #expect(opened == 1)
     }
 
+    @Test func RF01_accessibilityPressesOnlyToggle() throws {
+        var opened = 0
+        let controller = StatusItemController(store: store, onShowPreferences: { opened += 1 })
+        controller.click(nil)
+        controller.click(nil)
+        #expect(!store.state.isActive)
+        // AppKit keeps returning the last event it processed.
+        let stale = try event(.leftMouseUp, at: 10)
+        controller.click(stale)
+        controller.click(stale)
+        controller.click(stale)
+        #expect(store.state.isActive)
+        let button = try #require(controller.statusItem.button)
+        for _ in 1...3 { _ = button.accessibilityPerformPress() }
+        #expect(!store.state.isActive)
+        #expect(opened == 0)
+    }
+
     @Test func RF09_reopeningTheAppShowsThePreferences() throws {
         let delegate = try #require(NSApp.delegate as? AppDelegate)
+        for window in NSApp.windows where window.title == "Welcome to Macchiato" { window.close() }
+        #expect(!NSApp.windows.contains { $0.title == "Welcome to Macchiato" && $0.isVisible })
         #expect(!delegate.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false))
         #expect(NSApp.windows.contains { $0.title == "Welcome to Macchiato" && $0.isVisible })
     }

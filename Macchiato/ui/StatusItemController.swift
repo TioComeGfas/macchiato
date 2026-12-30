@@ -9,7 +9,9 @@ final class StatusItemController: NSObject {
     private let store: ActivationStore
     private let menu: StatusMenu
     private let onShowPreferences: () -> Void
-    private var lastClick: TimeInterval = 0
+    /// Timestamps of the last mouse event handled and of the last click that can start a double click.
+    private var lastEvent: TimeInterval?
+    private var lastClick: TimeInterval?
 
     init(store: ActivationStore, onShowPreferences: @escaping () -> Void) {
         self.store = store
@@ -34,8 +36,9 @@ final class StatusItemController: NSObject {
     }
 
     @objc private func clicked() {
-        let event = NSApp.currentEvent
+        let event = newMouseEvent(NSApp.currentEvent)
         if let event, Self.opensMenu(event) {
+            lastEvent = event.timestamp
             showMenu()
         } else {
             click(event)
@@ -46,13 +49,21 @@ final class StatusItemController: NSObject {
         event.type == .rightMouseDown || !event.modifierFlags.isDisjoint(with: [.command, .control])
     }
 
-    /// `event` is nil when the click comes from an assistive technology.
+    /// Assistive technologies press the button without a mouse event of their own,
+    /// and then AppKit still returns the last one it processed.
+    private func newMouseEvent(_ event: NSEvent?) -> NSEvent? {
+        guard let event, [.leftMouseUp, .rightMouseDown].contains(event.type),
+              event.timestamp != lastEvent else { return nil }
+        return event
+    }
+
     func click(_ event: NSEvent?) {
         store.toggle()
-        let time = event?.timestamp ?? 0
-        if time - lastClick < Self.doubleClickInterval {
+        guard let time = newMouseEvent(event)?.timestamp else { return }
+        lastEvent = time
+        if let lastClick, time - lastClick < Self.doubleClickInterval {
             onShowPreferences()
-            lastClick = 0
+            self.lastClick = nil
         } else {
             lastClick = time
         }

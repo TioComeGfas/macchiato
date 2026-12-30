@@ -7,6 +7,11 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct SystemIntegrationTests {
+    /// The host app starts active if the user configured it that way.
+    init() throws {
+        try #require(NSApp.delegate as? AppDelegate).activation.deactivate()
+    }
+
     private var heldAssertions: [String] {
         var result: Unmanaged<CFDictionary>?
         guard IOPMCopyAssertionsByProcess(&result) == kIOReturnSuccess,
@@ -36,6 +41,18 @@ struct SystemIntegrationTests {
         #expect(heldAssertions.count == 2)
         power.release()
         #expect(heldAssertions.isEmpty)
+    }
+
+    @Test func RF10_followsTheMacOSSessionNotifications() {
+        let session = WorkspaceUserSession()
+        var changes = 0
+        session.onChange = { changes += 1 }
+        let center = NSWorkspace.shared.notificationCenter
+        center.post(name: NSWorkspace.sessionDidResignActiveNotification, object: nil)
+        #expect(!session.isInForeground)
+        center.post(name: NSWorkspace.sessionDidBecomeActiveNotification, object: nil)
+        #expect(session.isInForeground)
+        #expect(changes == 2)
     }
 
     @Test func RF11_appleScriptControlsTheApp() async throws {
