@@ -9,6 +9,18 @@
 
 A free and open source menu bar utility that keeps your Mac from going to sleep, dimming the screen or starting the screen saver. It is a Swift migration of [Caffeine](https://github.com/TioComeGfas/caffeine).
 
+## Install
+
+Download the latest version from [Releases](https://github.com/TioComeGfas/macchiato/releases), unzip it and move Macchiato to Applications.
+
+The downloads are not notarized by Apple, so macOS may put the app in quarantine and refuse to open it. If that happens, remove the quarantine in Terminal and open it again:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Macchiato.app
+```
+
+You can also allow it in System Settings › Privacy & Security. Do this only with a copy downloaded from this repository.
+
 ## Usage
 
 The main window looks like System Settings and follows the design of your macOS version. It shows the state and the time left, lets you turn Macchiato on or off or choose a duration, and holds the settings: default duration, start at login, activate at launch and whether the window opens at launch. The About section links to this repository. When you close it, the app stays in the menu bar:

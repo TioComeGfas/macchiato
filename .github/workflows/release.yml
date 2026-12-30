@@ -31,7 +31,13 @@ jobs:
 
           ### Install
 
-          Unzip the file and move Macchiato to Applications. This build is not notarized by Apple: the first time, macOS blocks it and you have to allow it in System Settings › Privacy & Security.
+          Unzip the file and move Macchiato to Applications. This build is not notarized by Apple, so macOS may put it in quarantine and refuse to open it. If that happens, run this in Terminal and open it again:
+
+          ```sh
+          xattr -dr com.apple.quarantine /Applications/Macchiato.app
+          ```
+
+          You can also allow it in System Settings › Privacy & Security.
           EOF
       - name: Build
         run: >
