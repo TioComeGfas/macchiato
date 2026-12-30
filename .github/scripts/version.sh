@@ -7,7 +7,7 @@ setting() {
   local values
   values=$(sed -nE "s/^ *\"$1\": \"([^\"]*)\".*/\1/p" "$project" | sort -u)
   if [ "$(wc -l <<< "$values")" -ne 1 ]; then
-    echo "Every target must have the same $1. Found:" $values >&2
+    echo "Every target must have the same $1. Found: ${values//$'\n'/, }" >&2
     return 1
   fi
   echo "$values"
