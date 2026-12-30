@@ -15,6 +15,7 @@
 
 ### Cambios respecto de Caffeine
 
+- La app se llama Macchiato, también en AppleScript.
 - El menú de la barra contiene sólo acciones rápidas.
 - Ya no pide el permiso de Accesibilidad.
 - Se quitan «Help & Feedback» y sus enlaces a IntelliScape.
