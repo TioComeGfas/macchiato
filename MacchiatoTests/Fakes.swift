@@ -33,7 +33,7 @@ final class FakeNotifier: ActivationNotifier {
 
 @MainActor
 final class FakePreferences: Preferences {
-    var showsPreferencesAtLaunch = true
+    var showsWindowAtLaunch = true
     var activatesAtLaunch = false
     var defaultDuration = ActivationDuration.indefinitely
 }

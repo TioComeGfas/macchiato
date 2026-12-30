@@ -32,7 +32,7 @@ protocol TaskScheduler {
 }
 
 protocol Preferences: AnyObject {
-    var showsPreferencesAtLaunch: Bool { get set }
+    var showsWindowAtLaunch: Bool { get set }
     var activatesAtLaunch: Bool { get set }
     var defaultDuration: ActivationDuration { get set }
 }

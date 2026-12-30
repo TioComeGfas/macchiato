@@ -1,22 +1,22 @@
 import AppKit
 
 /// Cup in the menu bar. A click toggles; a right, ⌘ or ⌃ click opens the menu;
-/// a fast double click opens the preferences.
+/// a fast double click opens the window.
 final class StatusItemController: NSObject {
     private static let doubleClickInterval: TimeInterval = 0.2
 
     let statusItem = NSStatusBar.system.statusItem(withLength: 30)
     private let store: ActivationStore
     private let menu: StatusMenu
-    private let onShowPreferences: () -> Void
+    private let onOpenWindow: () -> Void
     /// Timestamps of the last mouse event handled and of the last click that can start a double click.
     private var lastEvent: TimeInterval?
     private var lastClick: TimeInterval?
 
-    init(store: ActivationStore, onShowPreferences: @escaping () -> Void) {
+    init(store: ActivationStore, onOpenWindow: @escaping () -> Void) {
         self.store = store
-        self.onShowPreferences = onShowPreferences
-        menu = StatusMenu(store: store, onShowPreferences: onShowPreferences)
+        self.onOpenWindow = onOpenWindow
+        menu = StatusMenu(store: store, onOpenWindow: onOpenWindow)
         super.init()
 
         statusItem.button?.target = self
@@ -62,7 +62,7 @@ final class StatusItemController: NSObject {
         guard let time = newMouseEvent(event)?.timestamp else { return }
         lastEvent = time
         if let lastClick, time - lastClick < Self.doubleClickInterval {
-            onShowPreferences()
+            onOpenWindow()
             self.lastClick = nil
         } else {
             lastClick = time

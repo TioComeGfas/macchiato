@@ -14,7 +14,7 @@ struct StatusItemControllerTests {
     }
 
     @Test func RF01_RF04_clickTogglesTheCup() throws {
-        let controller = StatusItemController(store: store, onShowPreferences: {})
+        let controller = StatusItemController(store: store, onOpenWindow: {})
         store.onStateChange = { [weak controller] in controller?.update($0) }
         let button = try #require(controller.statusItem.button)
         let emptyCup = try #require(button.image)
@@ -40,9 +40,9 @@ struct StatusItemControllerTests {
         #expect(!StatusItemController.opensMenu(try event(.leftMouseUp, flags: .shift)))
     }
 
-    @Test func RF09_fastDoubleClickOpensThePreferences() throws {
+    @Test func RF09_fastDoubleClickOpensTheWindow() throws {
         var opened = 0
-        let controller = StatusItemController(store: store, onShowPreferences: { opened += 1 })
+        let controller = StatusItemController(store: store, onOpenWindow: { opened += 1 })
         controller.click(try event(.leftMouseUp, at: 10))
         controller.click(try event(.leftMouseUp, at: 10.5))
         #expect(opened == 0)
@@ -52,7 +52,7 @@ struct StatusItemControllerTests {
 
     @Test func RF01_accessibilityPressesOnlyToggle() throws {
         var opened = 0
-        let controller = StatusItemController(store: store, onShowPreferences: { opened += 1 })
+        let controller = StatusItemController(store: store, onOpenWindow: { opened += 1 })
         controller.click(nil)
         controller.click(nil)
         #expect(!store.state.isActive)
@@ -68,11 +68,11 @@ struct StatusItemControllerTests {
         #expect(opened == 0)
     }
 
-    @Test func RF09_reopeningTheAppShowsThePreferences() throws {
+    @Test func RF09_reopeningTheAppShowsTheWindow() throws {
         let delegate = try #require(NSApp.delegate as? AppDelegate)
-        for window in NSApp.windows where window.title == "Welcome to Macchiato" { window.close() }
-        #expect(!NSApp.windows.contains { $0.title == "Welcome to Macchiato" && $0.isVisible })
+        for window in NSApp.windows where window.title == "Macchiato" { window.close() }
+        #expect(!NSApp.windows.contains { $0.title == "Macchiato" && $0.isVisible })
         #expect(!delegate.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false))
-        #expect(NSApp.windows.contains { $0.title == "Welcome to Macchiato" && $0.isVisible })
+        #expect(NSApp.windows.contains { $0.title == "Macchiato" && $0.isVisible })
     }
 }

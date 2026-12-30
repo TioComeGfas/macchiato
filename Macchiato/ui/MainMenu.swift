@@ -1,15 +1,15 @@
 import AppKit
 
-/// Never visible, because the app has no Dock icon, but it provides the shortcuts of its windows.
+/// Menu bar of the app, visible while its window is open.
 enum MainMenu {
-    static func make(preferencesTarget: AnyObject, preferencesAction: Selector) -> NSMenu {
+    static func make() -> NSMenu {
         let appMenu = NSMenu()
-        let preferences = appMenu.addItem(withTitle: String(localized: "Preferences…"),
-                                          action: preferencesAction, keyEquivalent: ",")
-        preferences.target = preferencesTarget
-        appMenu.addItem(withTitle: String(localized: "Close"),
+        appMenu.addItem(withTitle: String(localized: "About Macchiato"),
+                        action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: String(localized: "Close Window"),
                         action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        appMenu.addItem(withTitle: String(localized: "Quit"),
+        appMenu.addItem(withTitle: String(localized: "Quit Macchiato"),
                         action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
         let menu = NSMenu()

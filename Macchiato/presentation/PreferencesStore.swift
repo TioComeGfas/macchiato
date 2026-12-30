@@ -3,8 +3,8 @@ import Observation
 
 @Observable
 final class PreferencesStore {
-    var showsPreferencesAtLaunch: Bool {
-        didSet { preferences.showsPreferencesAtLaunch = showsPreferencesAtLaunch }
+    var showsWindowAtLaunch: Bool {
+        didSet { preferences.showsWindowAtLaunch = showsWindowAtLaunch }
     }
     var activatesAtLaunch: Bool {
         didSet { preferences.activatesAtLaunch = activatesAtLaunch }
@@ -21,7 +21,7 @@ final class PreferencesStore {
     init(preferences: Preferences, loginItem: LoginItem) {
         self.preferences = preferences
         self.loginItem = loginItem
-        showsPreferencesAtLaunch = preferences.showsPreferencesAtLaunch
+        showsWindowAtLaunch = preferences.showsWindowAtLaunch
         activatesAtLaunch = preferences.activatesAtLaunch
         defaultDuration = preferences.defaultDuration
         refreshLoginItem()

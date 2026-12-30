@@ -3,7 +3,7 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let activation: ActivationStore
     private let preferences: Preferences
-    private let preferencesWindow: PreferencesWindowController
+    private let mainWindow: MainWindowController
     private var statusItem: StatusItemController?
 
     override init() {
@@ -15,30 +15,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             notifier: DistributedActivationNotifier(),
             scheduler: TimerTaskScheduler()
         )
-        preferencesWindow = PreferencesWindowController(
-            store: PreferencesStore(preferences: preferences, loginItem: MainAppLoginItem())
+        mainWindow = MainWindowController(
+            activation: activation,
+            preferences: PreferencesStore(preferences: preferences, loginItem: MainAppLoginItem())
         )
         super.init()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.mainMenu = MainMenu.make(preferencesTarget: self, preferencesAction: #selector(showPreferences))
-        let statusItem = StatusItemController(store: activation, onShowPreferences: { [weak self] in
-            self?.showPreferences()
+        NSApp.mainMenu = MainMenu.make()
+        let statusItem = StatusItemController(store: activation, onOpenWindow: { [weak self] in
+            self?.openWindow()
         })
         self.statusItem = statusItem
         activation.onStateChange = { [weak statusItem] in statusItem?.update($0) }
 
-        if preferences.showsPreferencesAtLaunch { showPreferences() }
+        if preferences.showsWindowAtLaunch { openWindow() }
         activation.start()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-        showPreferences()
+        openWindow()
         return false
     }
 
-    @objc private func showPreferences() { preferencesWindow.show() }
+    private func openWindow() { mainWindow.show() }
 
     // MARK: AppleScript property `active`
 

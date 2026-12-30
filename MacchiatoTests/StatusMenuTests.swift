@@ -12,8 +12,8 @@ struct StatusMenuTests {
     }
 
     @Test func RF05_showsTheStatusOnlyWhileActive() {
-        let menu = StatusMenu(store: store, onShowPreferences: {})
-        let actions = ["About Macchiato", "Preferences…", "Activate for", "Quit"]
+        let menu = StatusMenu(store: store, onOpenWindow: {})
+        let actions = ["Activate for", "Open Macchiato", "Quit"]
         #expect(visibleTitles(menu) == actions)
         store.activate(seconds: 0)
         menu.menuNeedsUpdate(menu)
@@ -21,7 +21,7 @@ struct StatusMenuTests {
     }
 
     @Test func RF05_activatesForTheChosenDuration() throws {
-        let menu = StatusMenu(store: store, onShowPreferences: {})
+        let menu = StatusMenu(store: store, onOpenWindow: {})
         let durations = try #require(menu.item(withTitle: "Activate for")?.submenu)
         #expect(durations.items.map(\.title) == ["Indefinitely", "5 minutes", "10 minutes", "15 minutes",
                                                  "30 minutes", "1 hour", "2 hours", "5 hours"])
@@ -32,10 +32,10 @@ struct StatusMenuTests {
         #expect(store.state.isActive)
     }
 
-    @Test func RF05_opensThePreferences() {
+    @Test func RF05_opensTheWindow() {
         var opened = 0
-        let menu = StatusMenu(store: store, onShowPreferences: { opened += 1 })
-        menu.performActionForItem(at: menu.indexOfItem(withTitle: "Preferences…"))
+        let menu = StatusMenu(store: store, onOpenWindow: { opened += 1 })
+        menu.performActionForItem(at: menu.indexOfItem(withTitle: "Open Macchiato"))
         #expect(opened == 1)
     }
 }

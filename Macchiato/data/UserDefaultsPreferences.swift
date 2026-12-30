@@ -13,7 +13,7 @@ final class UserDefaultsPreferences: Preferences {
         self.defaults = defaults
     }
 
-    var showsPreferencesAtLaunch: Bool {
+    var showsWindowAtLaunch: Bool {
         get { !defaults.bool(forKey: Key.suppressLaunchMessage) }
         set { defaults.set(!newValue, forKey: Key.suppressLaunchMessage) }
     }

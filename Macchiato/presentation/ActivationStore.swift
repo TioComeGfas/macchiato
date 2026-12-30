@@ -1,6 +1,8 @@
 import Foundation
+import Observation
 import OSLog
 
+@Observable
 final class ActivationStore {
     private static let renewalInterval: TimeInterval = 10
 

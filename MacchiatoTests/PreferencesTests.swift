@@ -1,4 +1,4 @@
-import AppKit
+import Foundation
 import Testing
 @testable import Macchiato
 
@@ -10,13 +10,13 @@ struct PreferencesStoreTests {
     @Test func RF07_loadsAndSavesPreferences() {
         preferences.defaultDuration = .oneHour
         let store = PreferencesStore(preferences: preferences, loginItem: loginItem)
-        #expect(store.showsPreferencesAtLaunch)
+        #expect(store.showsWindowAtLaunch)
         #expect(store.defaultDuration == .oneHour)
 
-        store.showsPreferencesAtLaunch = false
+        store.showsWindowAtLaunch = false
         store.activatesAtLaunch = true
         store.defaultDuration = .tenMinutes
-        #expect(!preferences.showsPreferencesAtLaunch)
+        #expect(!preferences.showsWindowAtLaunch)
         #expect(preferences.activatesAtLaunch)
         #expect(preferences.defaultDuration == .tenMinutes)
     }
@@ -52,19 +52,6 @@ struct PreferencesStoreTests {
 }
 
 @MainActor
-struct PreferencesWindowControllerTests {
-    @Test func RF07_refreshesTheLoginItemWhenTheWindowIsFocusedAgain() {
-        let loginItem = FakeLoginItem()
-        loginItem.status = .requiresApproval
-        let store = PreferencesStore(preferences: FakePreferences(), loginItem: loginItem)
-        let controller = PreferencesWindowController(store: store)
-        loginItem.status = .enabled
-        controller.windowDidBecomeKey(Notification(name: NSWindow.didBecomeKeyNotification))
-        #expect(store.loginItemMessage == nil)
-    }
-}
-
-@MainActor
 struct UserDefaultsPreferencesTests {
     @Test func RF07_persistsWithTheOriginalKeys() throws {
         let suite = "UserDefaultsPreferencesTests"
@@ -73,11 +60,11 @@ struct UserDefaultsPreferencesTests {
         defer { defaults.removePersistentDomain(forName: suite) }
 
         let preferences = UserDefaultsPreferences(defaults: defaults)
-        #expect(preferences.showsPreferencesAtLaunch)
+        #expect(preferences.showsWindowAtLaunch)
         #expect(!preferences.activatesAtLaunch)
         #expect(preferences.defaultDuration == .indefinitely)
 
-        preferences.showsPreferencesAtLaunch = false
+        preferences.showsWindowAtLaunch = false
         preferences.activatesAtLaunch = true
         preferences.defaultDuration = .twoHours
         #expect(defaults.bool(forKey: "SuppressLaunchMessage"))

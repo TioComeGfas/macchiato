@@ -1,15 +1,15 @@
 import AppKit
 
-/// Menu of the status item.
+/// Quick actions of the status item; everything else is in the window.
 final class StatusMenu: NSMenu, NSMenuDelegate {
     private let store: ActivationStore
-    private let onShowPreferences: () -> Void
+    private let onOpenWindow: () -> Void
     private let statusTextItem = NSMenuItem()
     private let statusSeparator = NSMenuItem.separator()
 
-    init(store: ActivationStore, onShowPreferences: @escaping () -> Void) {
+    init(store: ActivationStore, onOpenWindow: @escaping () -> Void) {
         self.store = store
-        self.onShowPreferences = onShowPreferences
+        self.onOpenWindow = onOpenWindow
         super.init(title: "Macchiato")
         autoenablesItems = false
         delegate = self
@@ -18,10 +18,8 @@ final class StatusMenu: NSMenu, NSMenuDelegate {
         items = [
             statusTextItem,
             statusSeparator,
-            item(String(localized: "About Macchiato"), #selector(showAbout)),
-            item(String(localized: "Preferences…"), #selector(showPreferences)),
-            .separator(),
             activateForItem(),
+            item(String(localized: "Open Macchiato"), #selector(openWindow)),
             .separator(),
             item(String(localized: "Quit"), #selector(quit))
         ]
@@ -62,12 +60,7 @@ final class StatusMenu: NSMenu, NSMenuDelegate {
         store.activate(seconds: duration.seconds)
     }
 
-    @objc private func showAbout() {
-        NSApp.activate(ignoringOtherApps: true)
-        NSApp.orderFrontStandardAboutPanel(nil)
-    }
-
-    @objc private func showPreferences() { onShowPreferences() }
+    @objc private func openWindow() { onOpenWindow() }
 
     @objc private func quit() { NSApp.terminate(nil) }
 }
