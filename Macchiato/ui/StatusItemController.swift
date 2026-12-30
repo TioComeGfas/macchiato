@@ -27,7 +27,7 @@ final class StatusItemController: NSObject {
 
     func update(_ state: ActivationState) {
         guard let button = statusItem.button else { return }
-        button.image = NSImage(resource: state.isActive ? .cupActive : .cupInactive)
+        button.image = NSImage(resource: .cup(store.strength))
         button.toolTip = state.isActive
             ? String(localized: "Macchiato is ON.\nClick to allow your Mac to go to sleep.")
             : String(localized: "Macchiato is OFF.\nClick to prevent your Mac from going to sleep.")

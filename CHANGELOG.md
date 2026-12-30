@@ -6,6 +6,7 @@
 
 - Migración de Caffeine 1.1.4 a Swift: icono en la barra de menús, activación con duración, AppleScript y notificaciones distribuidas.
 - Ventana principal para usar y configurar la app; el icono del Dock aparece mientras está abierta.
+- La taza muestra la carga según el tiempo restante; la más fuerte indica una activación indefinida.
 - Iconos nuevos para la app, la barra de menús y la ventana.
 - Inicio con la sesión mediante `SMAppService`.
 

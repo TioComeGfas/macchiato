@@ -137,6 +137,14 @@ struct ActivationStoreTests {
         #expect(notifier.events == ["on 90", "off", "on -"])
     }
 
+    @Test func RF04_theCupWeakensAsTimeRunsOut() {
+        var strengths: [CoffeeStrength?] = []
+        store.onStateChange = { [store] _ in strengths.append(store.strength) }
+        store.activate(seconds: 7200)
+        scheduler.advance(7200)
+        #expect(strengths == [.strong, .medium, .light, nil])
+    }
+
     @Test func RF04_reportsEveryStateChange() {
         var states: [ActivationState] = []
         store.onStateChange = { states.append($0) }

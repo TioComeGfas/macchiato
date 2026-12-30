@@ -24,12 +24,24 @@ struct StatusItemControllerTests {
         let fullCup = try #require(button.image)
         #expect(store.state.isActive)
         #expect(fullCup.isTemplate)
-        #expect(fullCup.tiffRepresentation == NSImage(resource: .cupActive).tiffRepresentation)
+        #expect(fullCup.tiffRepresentation == NSImage(resource: .cupExtraStrong).tiffRepresentation)
         #expect(fullCup.tiffRepresentation != emptyCup.tiffRepresentation)
 
         controller.click(nil)
         #expect(!store.state.isActive)
         #expect(button.image?.tiffRepresentation == emptyCup.tiffRepresentation)
+    }
+
+    @Test func RF04_theCupWeakensInTheMenuBar() throws {
+        let controller = StatusItemController(store: store, onOpenWindow: {})
+        let images = CoffeeStrength.allCases.map { NSImage(resource: .cup($0)).tiffRepresentation }
+        #expect(Set(images + [NSImage(resource: .cup(nil)).tiffRepresentation]).count == 5)
+        for (seconds, strength) in [(300.0, CoffeeStrength.light), (3000, .medium), (18_000, .strong)] {
+            store.activate(seconds: seconds)
+            controller.update(store.state)
+            #expect(controller.statusItem.button?.image?.tiffRepresentation
+                == NSImage(resource: .cup(strength)).tiffRepresentation)
+        }
     }
 
     @Test func RF05_rightCommandAndControlClicksOpenTheMenu() throws {

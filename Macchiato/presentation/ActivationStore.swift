@@ -7,8 +7,14 @@ final class ActivationStore {
     private static let renewalInterval: TimeInterval = 10
 
     private(set) var state = ActivationState.inactive {
-        didSet { onStateChange?(state) }
+        didSet {
+            strength = state.strength(now: now())
+            onStateChange?(state)
+        }
     }
+    /// Weakens as the activation runs out; nil while inactive.
+    private(set) var strength: CoffeeStrength?
+    /// Also called when only the strength changes.
     var onStateChange: ((ActivationState) -> Void)?
 
     private let power: PowerAssertion
@@ -72,10 +78,17 @@ final class ActivationStore {
         // Timers stop while the Mac sleeps, so the expiration may be overdue.
         if let until, now() >= until {
             deactivate()
-        } else if session.isInForeground {
+            return
+        }
+        if session.isInForeground {
             _ = keepAwake()
         } else {
             power.release()
+        }
+        let current = state.strength(now: now())
+        if current != strength {
+            strength = current
+            onStateChange?(state)
         }
     }
 

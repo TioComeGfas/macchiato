@@ -7,6 +7,12 @@ enum ActivationState: Equatable {
 
     var isActive: Bool { self != .inactive }
 
+    /// Nil while inactive.
+    func strength(now: Date) -> CoffeeStrength? {
+        guard case .active(let until) = self else { return nil }
+        return CoffeeStrength(remaining: until?.timeIntervalSince(now))
+    }
+
     /// Text of the menu item that describes the activation; nil while inactive.
     func statusText(now: Date) -> String? {
         switch self {

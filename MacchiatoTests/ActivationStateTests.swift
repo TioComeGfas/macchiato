@@ -19,6 +19,18 @@ struct ActivationStateTests {
         #expect(ActivationState.inactive.statusText(now: now) == nil)
     }
 
+    @Test(arguments: [
+        (1.0, CoffeeStrength.light), (900, .light), (901, .medium), (3_600, .medium), (3_601, .strong)
+    ])
+    func RF04_strengthFollowsTheRemainingTime(seconds: TimeInterval, strength: CoffeeStrength) {
+        #expect(ActivationState.active(until: now + seconds).strength(now: now) == strength)
+    }
+
+    @Test func RF04_withoutExpirationIsTheStrongest() {
+        #expect(ActivationState.active(until: nil).strength(now: now) == .extraStrong)
+        #expect(ActivationState.inactive.strength(now: now) == nil)
+    }
+
     @Test func RF05_offersTheOriginalDurations() {
         #expect(ActivationDuration.allCases.map(\.seconds) == [0, 300, 600, 900, 1800, 3600, 7200, 18000])
     }
