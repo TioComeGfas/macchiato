@@ -53,16 +53,28 @@ final class ActivationStore {
 
     /// Zero or less means that the activation never expires.
     func activate(seconds: TimeInterval) {
-        guard !session.isInForeground || keepAwake() else { return }
+        let duration = seconds > 0 ? seconds : nil
+        if begin(until: duration.map { now() + $0 }) { notifier.activated(seconds: duration) }
+    }
+
+    /// Goes on with the activation of a previous process, which already announced it.
+    func restore(_ state: ActivationState) {
+        guard case .active(let until) = state else { return }
+        _ = begin(until: until)
+    }
+
+    /// False when macOS refuses to stay awake.
+    private func begin(until: Date?) -> Bool {
+        guard !session.isInForeground || keepAwake() else { return false }
 
         cancelTasks()
-        let duration = seconds > 0 ? seconds : nil
         renewal = scheduler.schedule(after: Self.renewalInterval, repeats: true) { [weak self] in self?.renew() }
-        if let duration {
-            expiration = scheduler.schedule(after: duration, repeats: false) { [weak self] in self?.deactivate() }
+        if let until {
+            let remaining = max(0, until.timeIntervalSince(now()))
+            expiration = scheduler.schedule(after: remaining, repeats: false) { [weak self] in self?.deactivate() }
         }
-        state = .active(until: duration.map { now() + $0 })
-        notifier.activated(seconds: duration)
+        state = .active(until: until)
+        return true
     }
 
     func deactivate() {

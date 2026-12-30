@@ -7,7 +7,7 @@ final class StatusItemController: NSObject {
 
     let statusItem = NSStatusBar.system.statusItem(withLength: 30)
     private let store: ActivationStore
-    private let menu: StatusMenu
+    private lazy var menu = StatusMenu(store: store, onOpenWindow: onOpenWindow)
     private let onOpenWindow: () -> Void
     /// Timestamps of the last mouse event handled and of the last click that can start a double click.
     private var lastEvent: TimeInterval?
@@ -16,7 +16,6 @@ final class StatusItemController: NSObject {
     init(store: ActivationStore, onOpenWindow: @escaping () -> Void) {
         self.store = store
         self.onOpenWindow = onOpenWindow
-        menu = StatusMenu(store: store, onOpenWindow: onOpenWindow)
         super.init()
 
         statusItem.button?.target = self

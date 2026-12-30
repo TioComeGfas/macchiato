@@ -20,6 +20,8 @@ CODE_SIGN_IDENTITY = Apple Development
 
 `MacchiatoUITests` drives the real menu bar, so macOS asks you to authorize UI automation. While that request is pending, the unit tests also wait.
 
+Five seconds after its window is closed, the app replaces itself with a new process to free the memory that the window used (see `MemoryReclaimer`). The Xcode debugger detaches at that point.
+
 ## Translate
 
 Texts live in `Macchiato/Localizable.xcstrings` and `Macchiato/InfoPlist.xcstrings`. Most languages have not been reviewed by a native speaker, so corrections are very welcome. The names of the durations come from macOS. To add a language:

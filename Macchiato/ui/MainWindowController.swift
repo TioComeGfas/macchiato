@@ -6,6 +6,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
     private let activation: ActivationStore
     private let preferences: PreferencesStore
     private(set) lazy var window = makeWindow()
+    var onVisibilityChange: ((Bool) -> Void)?
 
     init(activation: ActivationStore, preferences: PreferencesStore) {
         self.activation = activation
@@ -18,6 +19,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+        onVisibilityChange?(true)
     }
 
     /// The user may come back from approving the login item in System Settings.
@@ -27,6 +29,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        onVisibilityChange?(false)
     }
 
     private func makeWindow() -> NSWindow {
