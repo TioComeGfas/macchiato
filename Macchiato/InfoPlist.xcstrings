@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSHumanReadableCopyright" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basado en Caffeine © 2006-2018 Tomas Franzén, Lighthead Software, © 2018 Michael Jones, IntelliScape Computer Solutions"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

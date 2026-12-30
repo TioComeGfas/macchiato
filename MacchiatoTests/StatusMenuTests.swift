@@ -13,18 +13,18 @@ struct StatusMenuTests {
 
     @Test func RF05_showsTheStatusOnlyWhileActive() {
         let menu = StatusMenu(store: store, onOpenWindow: {})
-        let actions = ["Activate for", "Open Macchiato", "Quit"]
+        let actions = [String(localized: "Activate for"), String(localized: "Open Macchiato"),
+                       String(localized: "Quit")]
         #expect(visibleTitles(menu) == actions)
         store.activate(seconds: 0)
         menu.menuNeedsUpdate(menu)
-        #expect(visibleTitles(menu) == ["Macchiato is active"] + actions)
+        #expect(visibleTitles(menu) == [String(localized: "Macchiato is active")] + actions)
     }
 
     @Test func RF05_activatesForTheChosenDuration() throws {
         let menu = StatusMenu(store: store, onOpenWindow: {})
-        let durations = try #require(menu.item(withTitle: "Activate for")?.submenu)
-        #expect(durations.items.map(\.title) == ["Indefinitely", "5 minutes", "10 minutes", "15 minutes",
-                                                 "30 minutes", "1 hour", "2 hours", "5 hours"])
+        let durations = try #require(menu.item(withTitle: String(localized: "Activate for"))?.submenu)
+        #expect(durations.items.map(\.title) == ActivationDuration.allCases.map(\.title))
         durations.performActionForItem(at: 0)
         #expect(store.state == .active(until: nil))
         durations.performActionForItem(at: 1)
@@ -35,7 +35,7 @@ struct StatusMenuTests {
     @Test func RF05_opensTheWindow() {
         var opened = 0
         let menu = StatusMenu(store: store, onOpenWindow: { opened += 1 })
-        menu.performActionForItem(at: menu.indexOfItem(withTitle: "Open Macchiato"))
+        menu.performActionForItem(at: menu.indexOfItem(withTitle: String(localized: "Open Macchiato")))
         #expect(opened == 1)
     }
 }

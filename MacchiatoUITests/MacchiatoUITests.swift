@@ -12,7 +12,8 @@ struct MacchiatoUITests {
 
     private func launch(showsWindow: Bool) {
         app.launchArguments = ["-SuppressLaunchMessage", showsWindow ? "NO" : "YES",
-                               "-ActivateOnLaunch", "NO", "-DefaultDuration", "0"]
+                               "-ActivateOnLaunch", "NO", "-DefaultDuration", "0",
+                               "-AppleLanguages", "(en)"]
         app.launch()
     }
 

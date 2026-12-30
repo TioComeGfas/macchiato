@@ -14,22 +14,22 @@ enum ActivationState: Equatable {
     }
 
     /// Text of the menu item that describes the activation; nil while inactive.
-    func statusText(now: Date) -> String? {
+    func statusText(now: Date, bundle: Bundle = .main) -> String? {
         switch self {
         case .inactive:
             return nil
         case .active(until: nil):
-            return String(localized: "Macchiato is active")
+            return String(localized: "Macchiato is active", bundle: bundle)
         case .active(until: let expiration?):
             let seconds = max(0, Int(expiration.timeIntervalSince(now)))
             if seconds >= 3600 {
                 let time = String(format: "%02d:%02d", seconds / 3600, seconds % 3600 / 60)
-                return String(localized: "\(time) left")
+                return String(localized: "\(time) left", bundle: bundle)
             }
             if seconds >= 60 {
-                return String(localized: "\(seconds / 60) minutes left")
+                return String(localized: "\(seconds / 60) minutes left", bundle: bundle)
             }
-            return String(localized: "\(seconds) seconds left")
+            return String(localized: "\(seconds) seconds left", bundle: bundle)
         }
     }
 }
